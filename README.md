@@ -39,6 +39,7 @@
 - **Taming 3DGS**（2026-09-14）— 预算约束下确定性高斯致密化（纯构建、无剪枝、无峰值）+ 逐 splat 并行反向传播加速，模型大小与训练时间减少 4-5× · [SIGGRAPH Asia 2024](https://arxiv.org/abs/2406.15643)
 - **LightGaussian**（2026-09-23）— 全局显著性剪枝 + SH 蒸馏 + VecTree 量化三步压缩管线，平均 15× 存储缩减、139→215 FPS 加速且质量几乎无损 · [NeurIPS 2024 Spotlight](https://arxiv.org/abs/2311.17245)
 - **HAC**（2026-10-21）— 哈希网格辅助上下文建模 + 自适应量化 + 高斯熵编码，3DGS 存储压缩超 75×、较 Scaffold-GS 再降 11× 且保真度更高 · [ECCV 2024](https://arxiv.org/abs/2403.14530)
+- **BG-Triangle**（2026-11-06）— 贝塞尔三角形矢量曲面 × 高斯概率模型的混合三维表示，不连续感知渲染保留锐利边界，极少基元数量达到 3DGS 可比质量，KU Leuven × 上海科技大学 · [CVPR 2025](https://arxiv.org/abs/2503.13961)
 
 ### 🌧️ 三、3DGS 场景鲁棒性（恶劣条件重建）
 
@@ -81,6 +82,7 @@
 - **π³**（2026-09-10）— 首个完全置换等变的前馈视觉几何模型，彻底消除固定参考视图依赖，预测仿射不变相机位姿 + 尺度不变局部点图，对输入顺序零敏感，多基准 SOTA，上海交大 × 上海AI实验室 · [ICLR 2026](https://arxiv.org/abs/2507.13347)
 - **MoGe-2**（2026-09-16）— 在 MoGe 仿射不变点图上解耦全局尺度因子预测，首次同时实现相对几何精度、度量尺度与清晰细节三重最优，统一数据精炼管线突破真实数据噪声导致的细节退化，单图 60ms 级推理，中科大 × 微软研究院 · [NeurIPS 2025](https://arxiv.org/abs/2507.02546)
 - **FLARE**（2026-10-28）— 从未标定稀疏视图（2-8 张）前馈推断相机位姿与三维几何，级联学习范式以位姿为桥梁条件化几何与外观学习，几何重建与新视角合成联合优化，推理低于 0.5 秒，浙大 × 蚂蚁集团 × 牛津 × 斯坦福 · [CVPR 2025](https://arxiv.org/abs/2502.12138)
+- **SpatialTracker**（2026-11-02）— 把像素跟踪从 2D 图像空间搬到 3D 空间：单目深度先验抬升 + triplane 场景表征 + Transformer 迭代更新 3D 轨迹，ARAP 刚性约束 + 自监督刚性嵌入聚类刚性部件，TAP-Vid/BADJA/PointOdyssey SOTA，浙大 × 蚂蚁集团 × UC Berkeley · [CVPR 2024 Highlight](https://arxiv.org/abs/2404.04319)
 
 ### 🎬 六、4D 动态场景重建（4D Dynamic Scene Reconstruction）
 
@@ -204,6 +206,7 @@
 - **OpenVLA**（2026-10-09）— 首个开源通才视觉-语言-动作模型，7B 参数在 970k 真机演示上训练，29 项任务成功率超 RT-2-X (55B) 16.5%，支持消费级 GPU LoRA 微调，斯坦福 × UC Berkeley × Google DeepMind · [CoRL 2024](https://arxiv.org/abs/2406.09246)
 - **UMI**（2026-10-14）— 手持式夹爪的人类演示采集框架，免机器人本体免标定，采集速度达人类手速 48%、比遥操作快 3 倍，相对轨迹动作表示实现策略跨本体零样本部署，斯坦福 × 哥伦比亚大学 × 丰田研究院 · [RSS 2024](https://arxiv.org/abs/2402.10329)
 - **RDT-1B**（2026-10-29）— 全球最大双臂操作扩散基础模型（1.2B 参数），物理可解释统一动作空间统一异构机器人动作表示，可扩展 Transformer 捕捉机器人动作数据的高频非线性，1~5 条演示即可学会新技能，清华 TSAIL · [ICLR 2025](https://arxiv.org/abs/2410.07864)
+- **3D Diffuser Actor**（2026-11-03）— 首个统一扩散策略与 3D 场景表征的操作策略：噪声末端轨迹被 token 化进 3D 场景，用 3D 相对位置注意力与视觉/语言 token 联合推理，RLBench 多视图绝对 +18.1%、单视图 +13.1%，CALVIN +9%，CMU · [CoRL 2024](https://arxiv.org/abs/2402.10885)
 
 ### 🌊 十六、Flow Matching 生成（Flow Matching）
 
@@ -211,6 +214,7 @@
 
 - **ReinFlow**（2026-10-12）— 首个能稳定微调一系列流匹配策略的在线 RL 框架，向确定性流注入可学习噪声转为离散马尔可夫过程实现精确似然计算，足式运动奖励平均净增 135.4%、较 DPPO 省 82.6% 墙钟时间，CMU × 清华 × NUS · [NeurIPS 2025](https://arxiv.org/abs/2505.22094)
 - **MeshFlow**（2026-10-30）— MeshVAE 将连续顶点与离散拓扑压缩进无量化连续隐空间（token 向量数较朴素 tokenizer 少 72 倍），Rectified Flow DiT 并行生成全部顶点与连接，较最快自回归网格生成器提速 18 倍，Meta AI × 港科大 · [CVPR 2026 Highlight](https://arxiv.org/abs/2606.04621)
+- **Self Forcing**（2026-11-04）— 训练时以 KV cache 自回归 rollout 模拟推理、用整段视频分布匹配损失弥合自回归视频扩散的训练-测试鸿沟，单张 H100 实现 17 FPS、0.69 秒首帧延迟的实时流式生成，Adobe Research × UT Austin · [NeurIPS 2025 Spotlight](https://arxiv.org/abs/2506.08009)
 
 ---
 
@@ -2709,3 +2713,83 @@
 1. **MeshVAE：把「离散拓扑」连续化，网格首次进入无量化、可扩散的隐空间**：为每个顶点学习「位置+法向+边嵌入」三元连续隐向量，边连接用特征距离阈值判定并由对比学习监督，顶点法向自然承载边序（winding order）信息，省去复杂的边序编码机制；仅用 1/4 顶点即可高保真重建，token 向量数比朴素方案少 72 倍、比最先进 tokenizer 少 16 倍，且不量化顶点坐标，从根源上规避了 AR 范式的坐标量化误差与顶点坍缩问题
 2. **Rectified Flow 并行生成，18 倍加速、推理代价随网格规模线性增长**：在 MeshVAE 隐空间上训练 DiT 骨干的整流流匹配生成器，所有顶点与连接一次性并行生成，打破 AR next-token 范式「网格越大推理越慢」的二次复杂度瓶颈；生成耗时约 1 秒，比最快的自回归网格生成器快 18 倍，同时在标准艺术级网格基准上达到 SOTA 准确率，验证了「图像式 latent diffusion」路线在网格模态上的可行性与优越性
 3. **为「艺术家级」网格资产生成提供新范式，支持点云/图像多条件扩展**：相比从 SDF 提取的网格（面片过多、棱角被抹平、难以编辑），MeshFlow 直接生成的网格结构规整、顶点数适中、贴合艺术家创作与实时渲染需求；支持点云条件与图像条件生成，代码开源（facebookresearch/meshflow），为游戏、影视、VFX 的生产级网格内容生成提供了可落地的技术底座
+
+### 2026-11-02｜SpatialTracker: Tracking Any 2D Pixels in 3D Space（SpatialTracker：在三维空间中追踪任意 2D 像素）
+
+**SpatialTracker: Tracking Any 2D Pixels in 3D Space**
+**SpatialTracker：在三维空间中追踪任意 2D 像素**
+
+**方向**：视觉几何基础模型（视频 3D 点轨迹追踪）　**来源**：CVPR 2024 Highlight　**机构**：浙江大学（CAD&CG 国家重点实验室）× 蚂蚁集团 × UC Berkeley
+
+- **作者**：Yuxi Xiao, Qianqian Wang, Shangzhan Zhang, Nan Xue, Sida Peng, Yujun Shen, Xiaowei Zhou
+- **链接**：[https://arxiv.org/abs/2404.04319](https://arxiv.org/abs/2404.04319) | 项目页：[henry123-boy.github.io/SpaTracker](https://henry123-boy.github.io/SpaTracker/) | 代码：[github.com/henry123-boy/SpaTracker](https://github.com/henry123-boy/SpaTracker) | 录用核实：CVPR 2024 Highlight（IEEE Xplore 收录，DOI: 10.1109/CVPR52733.2024.01929）
+
+![SpatialTracker teaser 图：将 2D 像素抬升至 3D 空间进行跟踪](https://km.sankuai.com/api/file/cdn/2756902383/262199927553?contentType=0&isNewContent=false)
+
+**核心内容**：从视频中恢复密集且长距离的像素运动是一个困难问题——3D 到 2D 的投影过程导致 2D 运动域中出现遮挡与不连续，而 2D 特征相关性在遮挡边界附近容易混入无关上下文。SpatialTracker 的核心主张是：底层 3D 运动往往简单且低维（旋转在 3D 中仅需 3 个参数，遮挡可用 z-buffer 自然表达），因此应在 3D 空间中估计点轨迹。方法上，先用现成单目深度估计器将 2D 像素抬升至 3D，每帧用 triplane 表示（特征点云正交投影平均 splat 到三个平面再卷积补全）紧凑编码 3D 外观与几何特征，随后以滑动窗口方式用 Transformer 在 3D 空间中迭代更新查询像素的 3D 轨迹；训练时施加 ARAP（尽可能刚性）约束，并通过自监督学习的刚性嵌入将像素软聚类为不同刚性部件，被遮挡像素的运动可借助同刚体组内可见邻域推断。模型在 TAP-Vid、BADJA、PointOdyssey 等公开跟踪基准上达到 SOTA，尤其擅长面外旋转、快速复杂形变与长时遮挡等挑战场景。
+
+**亮点**：
+
+1. **把点跟踪从 2D 图像空间搬到 3D 空间，用几何表达力化解投影歧义**：区别于 CoTracker/TAPIR 等在 2D 空间做特征相关性的主流路线，SpatialTracker 利用单目深度先验把像素抬升至 3D 后再执行 3D 特征相关性——3D 上下文更有空间意义（遮挡即深度排序、旋转即低维刚体变换），显著改善面外旋转与自遮挡等 2D 表征天然失效的场景；3D 轨迹可通过任意深度估计器反投影回 2D，兼容既有 2D 跟踪评测协议
+2. **Triplane 表示高效编码逐帧 3D 特征，兼顾稠密覆盖与计算代价**：将抬升后的特征点云（2.5D、非规则无序）正交投影并平均 splat 到三个相互垂直的平面上，再以 2D 卷积补全特征——相比体素化 + 3D 卷积省去大量显存与计算，表示紧凑且规则，任意 3D 点的特征可通过三平面双线性插值直接查询，为逐帧全量 3D 特征编码提供了轻量方案
+3. **ARAP 刚性约束 + 自监督刚性嵌入，用 3D 运动先验补全遮挡区域**：对刚性嵌入相似的点对施加「3D 距离随时间保持不变」的软约束，刚性嵌入本身无需部件标注、由一致性损失自监督学习，训练后还能免费产出逐像素刚性部件分割；遮挡或歧义像素的轨迹可由同刚体组内明确可见的邻域点推断，是 3D 跟踪相对 2D 跟踪独有的结构化先验
+
+### 2026-11-03｜3D Diffuser Actor: Policy Diffusion with 3D Scene Representations（3D Diffuser Actor：基于三维场景表征的策略扩散）
+
+**3D Diffuser Actor: Policy Diffusion with 3D Scene Representations**
+**3D Diffuser Actor：基于三维场景表征的策略扩散模型**
+
+**方向**：机器人（机器人操作 / 3D 策略学习）　**来源**：CoRL 2024　**机构**：卡内基梅隆大学（CMU）
+
+- **作者**：Tsung-Wei Ke*, Nikolaos Gkanatsios*, Katerina Fragkiadaki（*共同一作）
+- **链接**：[https://arxiv.org/abs/2402.10885](https://arxiv.org/abs/2402.10885) | 项目页：[3d-diffuser-actor.github.io](https://3d-diffuser-actor.github.io/) | 代码：[github.com/nickgkan/3d_diffuser_actor](https://github.com/nickgkan/3d_diffuser_actor) | 录用核实：CoRL 2024（项目页与 GitHub 官方实现均标注 CoRL 2024）
+
+![3D Diffuser Actor 在 RLBench 与 CALVIN 上的 SOTA 对比图](https://km.sankuai.com/api/file/cdn/2756902383/262461858627?contentType=0&isNewContent=false)
+
+**核心内容**：从人类演示中学习机器人操作策略，面临两大互补难题：动作分布天然多模态——同一时刻存在多种等价动作，需要生成式建模而非确定性回归；同时 2D 图像策略对新相机视角泛化差，而基于感知深度把单/多相机特征提升到 3D 工作空间的 3D 策略已展现出跨视角泛化优势。3D Diffuser Actor 首次统一这两条路线：给定语言指令，模型构建视觉场景的 3D 表征，并以之为条件用条件扩散模型迭代去噪机器人末端执行器的 3D 位姿轨迹。其核心是一个新颖的 3D 去噪 Transformer——在每一去噪迭代中，把噪声末端轨迹中的每个姿态估计也 token 化为 3D 场景 token，通过 3D 相对位置注意力（3D relative attention）与 3D 视觉 token、语言 token 及本体感觉（动作历史）联合交互，为每个噪声姿态预测 3D 平移与旋转误差，实现场景与动作在同一 3D 空间中的统一推理。该模型在 RLBench 18 任务多视图设定下取得绝对 +18.1%、单视图 +13.1% 的大幅 SOTA 提升；在 CALVIN 零样本未见场景泛化设定上相对提升 9%；真机上用 Franka 机械臂、单相机每任务仅 15 条演示即可学会 12 个多模态操作任务。彻底的消融实验证明：3D 表征、3D 相对位置注意力、token 化场景表征等设计选择显著优于 2D 表征、回归/分类动作目标、绝对位置注意力与整体非 token 化 3D 场景嵌入。
+
+**亮点**：
+
+1. **首个把扩散策略与 3D 场景表征统一进单一架构的操作策略**：用扩散目标建模动作分布的多模态——不同演示给出的多种等价抓取方式都能被表达；同时把视觉、语言、本体感觉与噪声动作全部 token 化进 3D 机器人工作空间联合推理，视觉 token 与动作 token 在公共 3D 空间直接交互，无需网络隐式学习 2D→3D 映射，跨相机视角泛化显著强于 2D 策略
+2. **3D 相对位置注意力是性能与泛化的关键设计**：每个去噪迭代中噪声末端位姿被显式表示为 3D token，通过相对位置注意力与场景/语言 token 交互并逐姿态预测平移与旋转误差；消融显示该设计显著优于绝对位置注意力（绝对注意力使模型记忆固定视角下的空间布局）、整体非 token 化 3D 嵌入及 2D 表征 + 回归/分类目标
+3. **RLBench / CALVIN 双基准大幅 SOTA，真机少样本可用**：RLBench 18 任务多视图绝对 +18.1%、单视图 +13.1%（arXiv v3 摘要口径）；CALVIN 零样本未见场景泛化相对 +9%；真机 Franka 单相机每任务 15 条演示控制 12 个任务，且能显式捕获等价行为的多个模式（如"捡葡萄"3 种、"插销入孔"2 种），代码与模型权重全部开源
+
+### 2026-11-04｜Self Forcing: Bridging the Train-Test Gap in Autoregressive Video Diffusion（Self Forcing：弥合自回归视频扩散的训练-测试鸿沟）
+
+**Self Forcing: Bridging the Train-Test Gap in Autoregressive Video Diffusion**
+**Self Forcing：弥合自回归视频扩散的训练-测试鸿沟**
+
+**方向**：Flow Matching 生成（流匹配视频扩散 × 自回归实时生成）　**来源**：NeurIPS 2025 Spotlight　**机构**：Adobe Research × 德克萨斯大学奥斯汀分校（UT Austin）
+
+- **作者**：Xun Huang, Zhengqi Li, Guande He, Mingyuan Zhou, Eli Shechtman
+- **链接**：[https://arxiv.org/abs/2506.08009](https://arxiv.org/abs/2506.08009) | 项目页：[self-forcing.github.io](http://self-forcing.github.io/) | 代码：[github.com/guandeh17/Self-Forcing](https://github.com/guandeh17/Self-Forcing) | 录用核实：NeurIPS 2025 Spotlight（官方 GitHub 仓库标注，arXiv v2 2025-11-10）
+
+![Self Forcing overview：训练时自回归 rollout 模拟推理、整段分布匹配监督，实现实时流式视频生成](https://km.sankuai.com/api/file/cdn/2756902383/262701269279?contentType=0&isNewContent=false)
+
+**核心内容**：视频扩散模型正沿「双向多步 → 因果少步自回归」演进以支持实时流式生成，但自回归训练长期受暴露偏差（exposure bias）困扰：teacher forcing 类范式在训练时基于真实干净上下文帧去噪下一帧，推理时却必须以自身不完美的生成结果为条件，训练-测试分布错位导致误差逐帧滚雪球。此前的 CausVid（Diffusion Forcing + 分布匹配蒸馏）虽实现了少步自回归生成，但其训练时的输出分布与推理时不一致——蒸馏匹配的是"错误的分布"。Self Forcing 的解法直截了当：训练时就完整模拟推理过程，以 KV cache 为自身生成的历史帧执行自回归 rollout 逐帧去噪下一段，使训练输入分布与推理完全一致；再对 rollout 得到的整段输出视频施加分布匹配损失（DMD 类），以「整段生成视频 vs 真实视频」的分布对齐为监督目标，而非逐帧损失。为控制训练开销，采用少步扩散模型配合随机梯度截断（stochastic gradient truncation）策略。以 Wan2.1 1.3B 流匹配视频扩散模型为基座，在单张 H100 上实现 17 FPS、0.69 秒首帧延迟的实时流式生成（81 帧 832×480），VBench 总分 84.31 匹配甚至超越慢 20 余倍的非因果教师模型 Wan2.1（84.26 分、0.78 FPS、103 秒延迟），并在人类偏好研究中超越全部基线；滚动 KV cache（rolling KV cache）配合局部注意力训练可稳定外推超出训练长度的长视频，为实时交互式内容创作与世界模型式逐帧生成铺平道路。
+
+**亮点**：
+
+1. **训练即推理：自回归 rollout + KV cache 从根源消除暴露偏差**：与 teacher forcing / Diffusion Forcing 在训练时依赖真实干净上下文不同，Self Forcing 在训练阶段就以自身生成历史（KV cache 缓存）为条件执行完整自回归 rollout，训练输入分布与推理完全对齐；并精准指出 CausVid 的关键缺陷——其训练输出（DF 方案生成）不属于推理时模型自身产出的分布，导致 DMD 蒸馏匹配错误分布，Self Forcing 修复了这一根本性问题
+2. **整段视频级分布匹配损失，让模型学会"自我纠错"**：不再用逐帧损失孤立监督每一帧，而是对 rollout 产生的完整视频施加 DMD 类分布匹配损失，直接评估整段生成序列的质量——早期帧的微小误差会传播到后续帧并被整体损失感知，模型由此学会在推理分布下生成并抑制误差累积；配合少步扩散 + 随机梯度截断，rollout 训练的计算开销被控制在可行范围
+3. **单卡实时流式生成，质量匹敌非因果教师**：基于 Wan2.1 1.3B 实现单张 H100 上 17 FPS、0.69 秒首帧延迟的流式生成（教师 Wan2.1 为 0.78 FPS、103 秒延迟），VBench 总分 84.31 超过教师 84.26、语义维度 81.28 vs 80.09，人类偏好研究胜过 CausVid、SkyReels-V2 等全部基线；滚动 KV cache 配合局部注意力训练规避朴素方案的长视频伪影，支持超出训练长度的高质量长视频外推，代码、权重与在线 Demo 全部开源
+
+### 2026-11-06｜BG-Triangle: Bézier Gaussian Triangle for 3D Vectorization and Rendering（BG-Triangle：面向三维矢量化与渲染的贝塞尔高斯三角形）
+
+**BG-Triangle: Bézier Gaussian Triangle for 3D Vectorization and Rendering**
+**BG-Triangle：面向三维矢量化与渲染的贝塞尔高斯三角形**
+
+**方向**：3DGS 结构优化（矢量图形 × 高斯概率模型的混合三维表示与可微渲染）　**来源**：CVPR 2025　**机构**：KU Leuven × 上海科技大学
+
+- **作者**：Minye Wu（吴旻烨）*, Haizhao Dai（戴海钊）*, Kaixin Yao（姚凯欣）, Tinne Tuytelaars, Jingyi Yu（虞晶怡）（* 共同一作）
+- **链接**：[arXiv:2503.13961](https://arxiv.org/abs/2503.13961) | 项目主页：[wuminye.github.io/projects/BGTriangle](https://wuminye.github.io/projects/BGTriangle/) | 录用核实：CVF 官网收录（CVPR 2025, pp. 16197-16207）
+
+![BG-Triangle teaser：从多视角图像重建矢量化三维场景，新视角渲染边界锐利](https://km.sankuai.com/api/file/cdn/2756902383/263170347231?contentType=0&isNewContent=false)
+
+**核心内容**：可微渲染允许梯度穿过渲染过程、对三维表示端到端优化，是 3D 重建、逆向渲染与神经场景表示学习的基石。但现有方案（NeRF 体渲染、3DGS 等）为确保可微性，都以平滑概率代理（体密度、高斯基元）近似或重构传统渲染操作，缺乏显式边界定义——高斯核的软性分布天然把细节"糊"掉，且不确定性在视角远离训练视角（如近距离特写）时随遮挡边界累积放大。本文在「确定性 mesh ↔ 概率体渲染」表示谱系上提出新的混合表示 BG-Triangle：形状级用贝塞尔三角形（Bézier triangle）矢量曲面作为图元，一组控制点参数化场景局部曲面区域并编码颜色等属性，可细分为三角网格、直接接入光栅化管线并生成属性缓冲；像素级由属性缓冲生成像素对齐的高斯基元作为渲染代理，实现分辨率无关渲染。针对概率代理无法表达不连续边界的问题，提出不连续感知（discontinuity-aware）渲染：splatting 后利用贝塞尔图元的轮廓边界对边界带内每个像素的高斯混合权重重新计算，抑制图元外部区域的概率不确定性，边界宽度可精确控制锐利程度，并配合 tile 化边界感知渲染在 CUDA 中实现实时性能。训练时从粗糙点云初始化，采用自适应分裂与剪枝（类比自适应细分曲面）适配场景复杂度、可靠处理 LoD 变化——信息量少的区域仅需极少量大图元即可表达。实验显示 BG-Triangle 以远少于 3DGS/Mip-Splatting/Mini-Splatting/Scaffold-GS 的基元数量达到可比渲染质量，边界保真与 LPIPS 感知质量显著更优，支持放大观察精细几何细节；矢量线段可组成三维线条描述场景几何特征。CUDA 实现实时渲染，单张 RTX 3090 约半小时完成单场景重建。
+
+**亮点**：
+
+1. **矢量图形与概率模型的首个三维混合表示**：贝塞尔三角形承担形状级确定性建模（显式轮廓、控制点可编辑、参数高效），高斯承担像素级可微渲染代理，两全其美；在表示谱系上比 3DGS 更靠近确定性端，弥合经典矢量图形与现代可微三维表示之间的鸿沟，为表示设计指出新方向
+2. **不连续感知渲染，从表示层面解决边界模糊**：与边界正则化、采样策略等"补丁式"手段不同，BG-Triangle 利用图元自身的矢量轮廓对高斯权重做重计算，直接抑制概率不确定性对边界区域的污染；分辨率无关渲染支持近距离特写下仍保持锐利边缘，这是 NeRF/3DGS 靠调参难以企及的表示级优势
+3. **参数效率与矢量化输出**：自适应分裂/剪枝 + LoD 多粒度表达，极少基元数量即达 3DGS 可比质量（LPIPS 感知质量显著更优）；图元矢量线段可直接提取为三维线条表达场景几何特征，为下游几何分析、编辑与压缩打开新空间，实时渲染 + 单卡 3090 半小时重建具备落地可用性
