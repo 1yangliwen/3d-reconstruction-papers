@@ -83,6 +83,7 @@
 - **MoGe-2**（2026-09-16）— 在 MoGe 仿射不变点图上解耦全局尺度因子预测，首次同时实现相对几何精度、度量尺度与清晰细节三重最优，统一数据精炼管线突破真实数据噪声导致的细节退化，单图 60ms 级推理，中科大 × 微软研究院 · [NeurIPS 2025](https://arxiv.org/abs/2507.02546)
 - **FLARE**（2026-10-28）— 从未标定稀疏视图（2-8 张）前馈推断相机位姿与三维几何，级联学习范式以位姿为桥梁条件化几何与外观学习，几何重建与新视角合成联合优化，推理低于 0.5 秒，浙大 × 蚂蚁集团 × 牛津 × 斯坦福 · [CVPR 2025](https://arxiv.org/abs/2502.12138)
 - **SpatialTracker**（2026-11-02）— 把像素跟踪从 2D 图像空间搬到 3D 空间：单目深度先验抬升 + triplane 场景表征 + Transformer 迭代更新 3D 轨迹，ARAP 刚性约束 + 自监督刚性嵌入聚类刚性部件，TAP-Vid/BADJA/PointOdyssey SOTA，浙大 × 蚂蚁集团 × UC Berkeley · [CVPR 2024 Highlight](https://arxiv.org/abs/2404.04319)
+- **VGGSfM**（2026-11-13）— 首个全可微端到端深度 SfM 管线，深度点跟踪取代成对匹配链、一次性回归全部相机、可微 BA 层端到端训练，CO3D / IMC Phototourism / ETH3D 三基准 SOTA，Meta AI × 牛津 VGG · [CVPR 2024](https://arxiv.org/abs/2312.04563)
 
 ### 🎬 六、4D 动态场景重建（4D Dynamic Scene Reconstruction）
 
@@ -94,6 +95,7 @@
 - **MoVieS**（2026-08-10）— 前馈式 4D 动态场景重建，1 秒内从单目视频联合建模外观/几何/运动，支持新视角合成、3D 点跟踪与零样本场景流估计 · [CVPR 2026](https://arxiv.org/abs/2507.10065)
 - **L4GM**（2026-09-17）— 首个 4D 大型重建模型，单次前馈约 1 秒从单目视频生成可动画的逐帧 3D 高斯资产，自建 1200 万视频 / 3 亿帧训练数据，NVIDIA × 多伦多大学 × MIT · [NeurIPS 2024](https://arxiv.org/abs/2406.10324)
 - **MoSca**（2026-10-13）— 4D 运动脚手架：无位姿单目日常视频的全自动 4D 重建系统，稀疏 6-DoF 轨迹图编码形变 + 高斯全局融合，动态渲染基准 SOTA，宾夕法尼亚大学 × 斯坦福大学 · [CVPR 2025](https://arxiv.org/abs/2405.17421)
+- **SC-GS**（2026-11-12）— 稀疏控制点驱动动态高斯运动场：约 512 个控制点学习紧凑 6-DoF 变换基，ARAP 正则保证局部刚性，动态视角合成 SOTA 且支持外观保持的运动编辑，香港大学 × VAST × 浙江大学 · [CVPR 2024](https://arxiv.org/abs/2312.14937)
 
 ### 📡 七、SLAM / 实时三维重建（SLAM / Real-Time 3D Reconstruction）
 
@@ -138,6 +140,7 @@
 - **Direct3D-S2**（2026-09-11）— 基于空间稀疏注意力的超大规模三维生成框架，仅 8 卡即可训练 1024³ 分辨率模型，前向 3.9×/反向 9.6× 加速，NeurIPS 2025 · [NeurIPS 2025](https://arxiv.org/abs/2505.17412)
 - **PartCrafter**（2026-09-22）— 首个单图端到端联合生成多个语义可分解三维网格部件的结构化生成模型，组合式隐空间 + 层级注意力，北大 × CMU × ByteDance · [NeurIPS 2025](https://arxiv.org/abs/2506.05573)
 - **CLAY**（2026-10-22）— 3D 原生 1.5B 参数隐空间扩散 Transformer 大模型，多分辨率 VAE 编码神经场几何 + 多视角材质扩散生成 2K PBR 纹理，SIGGRAPH 2024 最佳论文提名 · [SIGGRAPH 2024](https://arxiv.org/abs/2406.13897)
+- **Wonder3D**（2026-11-11）— 跨域扩散模型联合生成几何纹理一致的多视图 RGB 与法线图 + 法线融合引导 SDF 重建，2~3 分钟从单图生成高保真带纹理网格，香港大学 × 清华大学 × 马普所 · [CVPR 2024](https://arxiv.org/abs/2310.15008)
 
 ### 🪟 九、3DGS 透明表面建模（Transparent Surface Modeling）
 
@@ -161,6 +164,7 @@
 - **SPE-MVS**（2026-09-02）— 空间位置编码 + 单目深度先验增强代价体匹配，在弱纹理/非朗伯面等光度匹配失效区域显著提升 MVS 重建质量，DTU/T&T 双基准 SOTA · [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Wang_SPE-MVS_Spatial_Position_Encoding_Enhanced_Multi-View_Stereo_with_Monocular_Depth_CVPR_2026_paper.html)
 - **MVSplat**（2026-09-15）— 平面扫描代价体积精准定位高斯中心，从稀疏多视图高效前馈重建三维高斯，仅约 10% 参数、2× 推理速度超越 pixelSplat · [ECCV 2024](https://arxiv.org/abs/2403.14627)
 - **GoMVS**（2026-10-16）— 表面法线驱动的几何一致代价聚合（GCP 模块），在深度假设空间建立相邻-参考对应后传播代价，DTU/T&T/ETH3D 三基准 SOTA，T&T Advanced 榜单第一 · [CVPR 2024](https://arxiv.org/abs/2404.07992)
+- **MVSGaussian**（2026-11-10）— MVS 深度估计直接解码几何感知高斯表示，混合高斯渲染兼顾泛化质量与实时速度，多视图几何一致聚合支撑 10 秒级逐场景微调，华中科技大学 × NTU · [ECCV 2024](https://arxiv.org/abs/2405.12218)
 
 ### 🌐 十一、NeRF / 逆向渲染（NeRF / Inverse Rendering）
 
@@ -207,6 +211,7 @@
 - **UMI**（2026-10-14）— 手持式夹爪的人类演示采集框架，免机器人本体免标定，采集速度达人类手速 48%、比遥操作快 3 倍，相对轨迹动作表示实现策略跨本体零样本部署，斯坦福 × 哥伦比亚大学 × 丰田研究院 · [RSS 2024](https://arxiv.org/abs/2402.10329)
 - **RDT-1B**（2026-10-29）— 全球最大双臂操作扩散基础模型（1.2B 参数），物理可解释统一动作空间统一异构机器人动作表示，可扩展 Transformer 捕捉机器人动作数据的高频非线性，1~5 条演示即可学会新技能，清华 TSAIL · [ICLR 2025](https://arxiv.org/abs/2410.07864)
 - **3D Diffuser Actor**（2026-11-03）— 首个统一扩散策略与 3D 场景表征的操作策略：噪声末端轨迹被 token 化进 3D 场景，用 3D 相对位置注意力与视觉/语言 token 联合推理，RLBench 多视图绝对 +18.1%、单视图 +13.1%，CALVIN +9%，CMU · [CoRL 2024](https://arxiv.org/abs/2402.10885)
+- **HumanPlus**（2026-11-09）— 人形机器人全栈系统：仿真 RL 低层策略 sim-to-real 后仅用单 RGB 相机实时跟随人体全身与手部运动（shadowing），以 shadowing 为遥操作接口采集全身真机数据，≤40 条演示自主完成穿鞋、叠衣、货架取物等任务（成功率 60-100%），斯坦福 · [CoRL 2024](https://arxiv.org/abs/2406.10454)
 
 ### 🌊 十六、Flow Matching 生成（Flow Matching）
 
@@ -2793,3 +2798,103 @@
 1. **矢量图形与概率模型的首个三维混合表示**：贝塞尔三角形承担形状级确定性建模（显式轮廓、控制点可编辑、参数高效），高斯承担像素级可微渲染代理，两全其美；在表示谱系上比 3DGS 更靠近确定性端，弥合经典矢量图形与现代可微三维表示之间的鸿沟，为表示设计指出新方向
 2. **不连续感知渲染，从表示层面解决边界模糊**：与边界正则化、采样策略等"补丁式"手段不同，BG-Triangle 利用图元自身的矢量轮廓对高斯权重做重计算，直接抑制概率不确定性对边界区域的污染；分辨率无关渲染支持近距离特写下仍保持锐利边缘，这是 NeRF/3DGS 靠调参难以企及的表示级优势
 3. **参数效率与矢量化输出**：自适应分裂/剪枝 + LoD 多粒度表达，极少基元数量即达 3DGS 可比质量（LPIPS 感知质量显著更优）；图元矢量线段可直接提取为三维线条表达场景几何特征，为下游几何分析、编辑与压缩打开新空间，实时渲染 + 单卡 3090 半小时重建具备落地可用性
+
+### 2026-11-09｜HumanPlus: Humanoid Shadowing and Imitation from Humans（HumanPlus：人形机器人的影子跟随与人类模仿）
+
+**HumanPlus: Humanoid Shadowing and Imitation from Humans**
+**HumanPlus：人形机器人的影子跟随与人类模仿**
+
+**方向**：机器人（Robotics / 具身智能·人形机器人全栈系统与人类模仿学习）　**来源**：CoRL 2024（Outstanding Paper Award 提名）　**机构**：斯坦福大学
+
+- **作者**：Zipeng Fu*, Qingqing Zhao*, Qi Wu*（* 共同项目负责人）, Gordon Wetzstein, Chelsea Finn
+- **链接**：[arXiv:2406.10454](https://arxiv.org/abs/2406.10454) | 项目主页：[humanoid-ai.github.io](https://humanoid-ai.github.io/) | 代码：[github.com/MarkFzp/humanplus](https://github.com/MarkFzp/humanplus) | 录用核实：一作 Zipeng Fu 个人主页标注 CoRL 2024，多家媒体报道其获 CoRL 2024 杰出论文提名
+
+![HumanPlus teaser：人形机器人通过单 RGB 相机实时跟随人类操作员动作（shadowing），并自主完成穿鞋、叠衣等任务](https://km.sankuai.com/api/file/cdn/2756902383/263517948845?contentType=0&isNewContent=false)
+
+**核心内容**：人形机器人与人类形态一致，理论上可以直接利用海量的人类数据（动作捕捉、视频、演示）来学习，但实践中一直困难重重：人形感知与控制复杂、人机之间在形体与驱动上存在物理差距、更缺乏一条让机器人从第一人称视觉学习自主技能的数据管线。HumanPlus 提出了一套完整的人形机器人全栈系统，把"用人类数据训练人形机器人"落到实处。系统分三层：① 低层跟随策略（Humanoid Shadowing Transformer, HST）——在现有 40 小时人类动捕数据上用强化学习在仿真中训练全身跟随与轨迹跟踪策略，经 sim-to-real 迁移后，真实机器人仅凭一台普通 RGB 相机即可实时估计人体与手部姿态、并将其重定向为自身的全身控制指令，即"影子跟随"（shadowing）；② 以 shadowing 充当遥操作接口——人类操作员无需动捕服、外骨骼或专用遥操作设备，直接以身示范，机器人实时跟随其动作，从而低成本地采集高质量全身真机操作数据；③ 高层技能策略（Humanoid Imitation Transformer, HIT）——用采集到的数据，以第一人称 RGB 观测进行监督行为克隆训练，让机器人脱离人类自主执行任务。论文在自研定制的 33 自由度、180cm 高的人形机器人上验证整套系统：机器人可以实时跟随操作员完成拳击、打乒乓球等快节奏全身运动，并能仅用最多 40 条演示就自主完成穿鞋后站起行走、从货架卸货、折叠卫衣、整理物品、打字、与另一台机器人打招呼等长时程任务，成功率 60%~100%。硬件设计、仿真环境、低层与高层策略的代码全部开源。
+
+**亮点**：
+
+1. **单 RGB 相机实时全身动捕，把"人形用人类数据"从口号变为工程现实**：HST 低层策略在 40 小时人类动捕数据上仿真 RL 训练后直接 sim-to-real，零真机微调即可让机器人仅凭一台普通相机实时跟随人体全身 + 手部运动，彻底摆脱动捕服、外骨骼与专用遥操作设备，破解了"人形机器人理论上能用人类数据、实际上用不上"的僵局
+2. **Shadowing 即遥操作，重构真机数据采集管线**：把"跟随人类"本身变成数据接口——操作员以身示范、机器人实时跟随，天然绕开了动捕/VR 遥操作的高成本与低自然度，为全身遥操作数据规模化采集提供了极简方案，与 UMI（手持夹爪）、ALOHA（双臂遥操）形成互补的第三条数据采集路线
+3. **全栈系统级验证 + 彻底开源，树立人形模仿学习标杆**：33-DoF、180cm 定制人形真机上，第一人称 BC 高层策略（HIT）以 ≤40 条演示、60-100% 成功率完成穿鞋起身、货架取物、叠衣、打字等多样长时程任务，覆盖"数据采集 → 低层跟随 → 高层模仿"完整闭环；硬件、仿真、HST/HIT 代码全面开源，成为后续人形机器人模仿学习与遥操作研究（如大量 H1/G1 生态工作）的事实参照系统
+
+### 2026-11-10｜MVSGaussian: Fast Generalizable Gaussian Splatting Reconstruction from Multi-View Stereo（MVSGaussian：基于多视图立体的快速可泛化高斯泼溅重建）
+
+**MVSGaussian: Fast Generalizable Gaussian Splatting Reconstruction from Multi-View Stereo**
+**MVSGaussian：基于多视图立体的快速可泛化高斯泼溅重建**
+
+**方向**：多视图立体重建（MVS / 可泛化 3DGS 重建）　**来源**：ECCV 2024　**机构**：华中科技大学（HUST）× 南洋理工大学 S-Lab（NTU）
+
+- **作者**：Tianqi Liu, Guangcong Wang, Shoukang Hu, Liao Shen, Xinyi Ye, Yuhang Zang, Zhiguo Cao, Wei Li, Ziwei Liu
+- **链接**：[arXiv:2405.12218](https://arxiv.org/abs/2405.12218) | GitHub：[github.com/TQTQliu/MVSGaussian](https://github.com/TQTQliu/MVSGaussian) | 录用核实：官方 GitHub 仓库标题明确标注 [ECCV 2024]（arXiv 页面 Comments 为空，故以作者官方仓库为准）
+
+![MVSGaussian pipeline：MVS 深度估计编码几何感知高斯表示，解码为高斯参数，混合高斯渲染支持实时新视角合成与快速逐场景微调](https://km.sankuai.com/api/file/cdn/2756902383/263764271014?contentType=0&isNewContent=false)
+
+**核心内容**：MVSGaussian 是一篇把传统 MVS（多视图立体）管线与可泛化 3D Gaussian Splatting 系统性结合的工作，核心目标是让高斯泼溅像 MVS 一样具备跨场景泛化能力，同时保留其实时渲染优势。此前 3DGS 逐场景优化需要数分钟训练，而可泛化 NeRF 方法虽然能泛化到未见场景，却需要分钟级微调和秒级渲染，两头都不快。MVSGaussian 的方案分三步：① 几何感知高斯编码——以 MVSNet 框架的平面扫描代价体积深度估计为骨架，将估计的深度图反投影为像素对齐的 3D 点，并在其上编码几何感知的高斯表示，再直接解码出高斯的全部参数（位置、协方差、不透明度、颜色，其中颜色以 RGB 直接替代球谐函数以适配稀疏视图泛化设定）；② 混合高斯渲染——在高斯光栅化中集成高效体渲染设计，兼顾光栅化速度与体渲染质量，提升新视角合成的真实感；③ 多视图几何一致聚合——对可泛化模型输出的多视图点云做几何一致的聚合，作为逐场景微调的优质初始化，使单个新场景仅需约 10 秒微调即可获得更高质量且可实时渲染的表示。在 DTU、Real Forward-facing、NeRF Synthetic 和 Tanks and Temples 四个数据集上，MVSGaussian 在泛化质量、实时渲染速度和逐场景优化效率三方面均达到当时最优水平。
+
+**亮点**：
+
+1. **用 MVS 代价体积深度估计为 3DGS 提供几何先验，打通"泛化重建"路径**：不同于 pixelSplat 等依赖双视图单目特征拼接的方案，MVSGaussian 直接复用 MVSNet 成熟的平面扫描多视图匹配框架估计深度，将经典 MVS 数十年积累的几何先验转化为像素对齐高斯的初始化信号，单次前向传播即可重建未见场景，几何定位更准、高斯更干净，是"MVS 管线 → 可泛化 3DGS"路线的代表工作
+2. **混合高斯渲染兼顾质量与速度**：纯光栅化 3DGS 在稀疏视图泛化设定下容易出现渲染伪影，MVSGaussian 在高斯光栅化管线中融合高效体渲染设计，以极小的额外开销显著提升新视角合成的真实感，实现"比可泛化 NeRF 快几个数量级、比 vanilla 3D-GS 训练成本更低且质量更好"的双重优势
+3. **多视图几何一致聚合 + 10 秒级逐场景微调**：提出多视图几何一致聚合策略，把前馈模型输出的多视图点云聚合成高质量的逐场景初始化，使每个新场景仅需约 10 秒微调即可达到更优渲染质量并保持实时渲染——相比可泛化 NeRF 方法的分钟级微调 + 秒级渲染，整条管线效率提升约一个数量级，为 3DGS 走向大规模实际部署提供了工程可行的范式
+
+### 2026-11-11｜Wonder3D: Single Image to 3D using Cross-Domain Diffusion（Wonder3D：基于跨域扩散的单图到三维生成）
+
+**Wonder3D: Single Image to 3D using Cross-Domain Diffusion**
+**Wonder3D：基于跨域扩散的单图到三维生成**
+
+**方向**：三维生成（3D Generation / Image-to-3D）　**来源**：CVPR 2024　**机构**：香港大学（HKU）× 清华大学 × 马普信息学研究所（MPI-INF）
+
+- **作者**：Xiaoxiao Long, Yuan-Chen Guo, Cheng Lin, Yuan Liu, Zhiyang Dou, Lingjie Liu, Yuexin Ma, Song-Hai Zhang, Marc Habermann, Christian Theobalt, Wenping Wang
+- **链接**：[arXiv:2310.15008](https://arxiv.org/abs/2310.15008) | 项目主页：[www.xxlong.site/Wonder3D](https://www.xxlong.site/Wonder3D/) | 代码：[github.com/xxlong0/Wonder3D](https://github.com/xxlong0/Wonder3D) | 录用核实：CVF Open Access 官方收录（CVPR 2024, pp. 9970-9980）
+
+![Wonder3D teaser：输入单张图像，跨域扩散联合生成多视图法线图与彩色图，重建带纹理三维网格](https://km.sankuai.com/api/file/cdn/2756902383/263991954733?contentType=0&isNewContent=false)
+
+**核心内容**：Wonder3D 是单图到三维生成方向的里程碑工作之一。此前图像到 3D 主要有两条路线：SDS 蒸馏路线（DreamFusion、Magic3D 等）借助 2D 扩散先验可生成多样结果，但每个样本需要数十分钟到数小时的逐场景优化，且常伴随 Janus 多面脸、过饱和与多视角不一致问题；前馈重建路线速度快，但几何精度与纹理质量受限。Wonder3D 的核心观察是：多视角间的几何一致性应当显式地编码在生成过程中，而不是交给重建阶段兜底。为此它设计了一个跨域扩散模型（Cross-Domain Diffusion Model）：在多视图扩散模型（基于 Zero123 微调）基础上引入跨域注意力层，使 RGB 色彩域与法线域在去噪过程中互相交换信息，一次性联合生成 6 个视角的颜色图及对应法线图——法线域显式携带几何信号，从而保证多视角之间几何与纹理的一致性。随后提出法线融合（Normal Fusion）方法：将多视图法线图融合为一张面向输入视角的屏幕空间法线图，作为可靠的单目几何先验引导 NeuS 式 SDF 优化，实现快速且高质量的三维重建。整个流程仅需 2~3 分钟即可从单张图像生成高保真带纹理网格，速度比 SDS 方法快约一个数量级。论文开源后 GitHub 获 4.5K+ Stars，被广泛作为单图 3D 生成的代表性基线，其"多视图跨域扩散 + 几何引导重建"范式深刻影响了后续工作。
+
+**亮点**：
+
+1. **跨域注意力让 RGB 与法线两个模态在扩散去噪中互相导引，一次前向生成几何纹理一致的多视图**：不同于只在颜色域内做一致性约束的此前多视图扩散方法，Wonder3D 引入跨域注意力使色彩域与法线域在每个去噪层交换信息，让模型在生成颜色时"看得见"几何、生成法线时"看得见"纹理，用显式的法线域把 2D 扩散先验升级为几何感知先验，从生成源头保证多视角一致
+2. **法线融合 + 单目法线引导 SDF 优化，2****~3 分钟完成高保真重建**：提出法线融合方法将多视图法线图融合为屏幕空间单目法线先验，替代不可靠的预测深度/法线直接监督，引导 NeuS 式 SDF 优化快速收敛；相比 SDS 方法数十分钟到数小时的逐场景优化，全流程加速约一个数量级，同时显著缓解 Janus 问题与多视角不一致伪影，确立了"多视图跨域扩散生成 + 几何引导神经表面重建"的两阶段范式
+3. **单图 3D 生成领域影响力最大的开源基线之一**：代码、模型权重全面开源（GitHub 4.5K+ Stars），覆盖卡通角色、真实物体等多种输入类型的稳健效果，使其成为学界与工业界广泛对比的基线；后续 CraftsMan3D、Unique3D、Era3D 等一批高保真图像到三维工作均沿"多视图 RGB+法线联合生成 → 快速网格重建"的思路演进，本文档已收录的多篇生成类工作亦受其范式影响
+
+### 2026-11-12｜SC-GS: Sparse-Controlled Gaussian Splatting for Editable Dynamic Scenes（SC-GS：面向可编辑动态场景的稀疏控制高斯泼溅）
+
+**SC-GS: Sparse-Controlled Gaussian Splatting for Editable Dynamic Scenes**
+**SC-GS：面向可编辑动态场景的稀疏控制高斯泼溅**
+
+**方向**：4D 动态场景重建（4D Dynamic Scene Reconstruction / 动态高斯泼溅）　**来源**：CVPR 2024　**机构**：香港大学（HKU）× VAST × 浙江大学
+
+- **作者**：Yi-Hua Huang*, Yang-Tian Sun*, Ziyi Yang, Xiaoyang Lyu, Yan-Pei Cao, Xiaojuan Qi（*共同一作，Equal Contribution）
+- **链接**：[arXiv:2312.14937](https://arxiv.org/abs/2312.14937) | 项目主页：[yihua7.github.io/SC-GS-web](https://yihua7.github.io/SC-GS-web/) | 代码：[github.com/CVMI-Lab/SC-GS](https://github.com/CVMI-Lab/SC-GS) | 录用核实：IEEE Xplore 收录 CVPR 2024 proceedings（doc 10657650）
+
+![SC-GS teaser：单目动态视频驱动稀疏控制点，实现高保真动态视角合成与外观保持的运动编辑](https://km.sankuai.com/api/file/cdn/2756902383/264217972797?contentType=0&isNewContent=false)
+
+**核心内容**：将 3DGS 扩展到动态场景的主流做法（Deformable 3DGS、4DGS 等）为每个高斯独立配置形变场查询（逐高斯 MLP 偏移或 4D 特征体），自由度极高且逐点独立，导致训练缓慢、运动轨迹噪声大、新视角下泛化差。SC-GS 的出发点是对真实世界运动的观察：**运动是稀疏的、空间连续的、局部刚性的**。基于此它将动态场景的运动与外观显式分解为两个表示：（1）外观由规范空间（canonical space）中的稠密 3D 高斯表达；（2）运动由数量远少于高斯（约 512 个 vs 约 10 万个高斯）的**稀疏控制点**学习紧凑的 6-DoF 变换基——变形 MLP 以控制点位置和时间为条件，预测每个控制点随时间变化的旋转（四元数）与平移；稠密高斯的运动场则通过 KNN 找邻近控制点、以高斯核径向基函数（RBF）权重做局部插值（类 Linear Blend Skinning）得到。训练中引入自适应策略动态调整控制点的位置与数量以匹配不同区域的运动复杂度，并设计 ARAP（as-rigid-as-possible）损失鼓励学到的运动保持空间连续与局部刚性，缓解单目视频重建的病态性。在 D-NeRF 等基准上取得动态视角合成 SOTA 并保持高渲染速度。更重要的是，由于运动-外观显式分解与稀疏控制图的存在，SC-GS 首次支持**保持外观的交互式运动编辑**——用户拖拽控制点即可改变重建场景的运动或形状，为动态数字资产制作提供了全新接口。该工作是本文档 2026-10-13 收录的 MoSca 等"稀疏轨迹/运动基底"路线的直接先驱。
+
+**亮点**：
+
+1. **以约 0.5% 数量的稀疏控制点学习紧凑 6-DoF 运动基，替代逐高斯形变场**：观察到真实运动稀疏、连续、局部刚性后，用约 512 个控制点（vs 约 10 万个高斯）+ 变形 MLP 学习紧凑变换基，经 KNN+RBF 局部插值驱动稠密高斯运动——把高自由度的逐点形变建模降维为低维运动子空间学习，训练更快、轨迹更平滑、新视角泛化更好，直接启发了后续 MoSca（运动脚手架）等稀疏轨迹路线
+2. **自适应控制点管理 + ARAP 局部刚性正则，从优化层面驯服单目动态重建的病态性**：训练中自适应增删和移动控制点以匹配不同区域的运动复杂度，ARAP 损失强制运动空间连续与局部刚性；两者共同保证从单目视频中同时学出高质量的外观、几何与运动，D-NeRF 等基准上动态视角合成定量与定性均超既有方法且保持实时渲染
+3. **首个支持外观保持交互式运动编辑的动态高斯框架**：运动与外观显式分解 + 显式控制点图，使用户通过拖拽控制点即可实时编辑重建场景的运动或形状，外观保持高保真——此前 NeRF/3DGS 动态方法均不具备该能力，为动态数字资产创作与 AIGC 场景编辑提供了高效直观的新接口
+
+### 2026-11-13｜VGGSfM: Visual Geometry Grounded Deep Structure From Motion（VGGSfM：视觉几何奠基的深度运动恢复结构）
+
+**VGGSfM: Visual Geometry Grounded Deep Structure From Motion**
+**VGGSfM：视觉几何奠基的深度运动恢复结构**
+
+**方向**：视觉几何基础模型（Visual Geometry Foundation Models / 端到端 SfM）　**来源**：CVPR 2024　**机构**：Meta AI Research（GenAI）× 牛津大学 VGG
+
+- **作者**：Jianyuan Wang, Nikita Karaev, Christian Rupprecht, David Novotny
+- **链接**：[arXiv:2312.04563](https://arxiv.org/abs/2312.04563) | 项目主页：[vggsfm.github.io](https://vggsfm.github.io/) | 代码：[github.com/facebookresearch/vggsfm](https://github.com/facebookresearch/vggsfm) | 录用核实：官方仓库 bibtex 标注 Proceedings of the IEEE/CVF CVPR 2024（pp. 21686–21697）
+
+![VGGSfM teaser：输入无约束图像集合，全可微 SfM 管线同时恢复相机位姿与三维点云](https://km.sankuai.com/api/file/cdn/2756902383/264427260811?contentType=0&isNewContent=false)
+
+**核心内容**：经典 SfM（以 COLMAP 为代表）是一条高度非可微的多阶段手工流水线——关键点检测与匹配、两视图几何、增量式图像注册、三角化、捆绑调整（BA）环环相扣，上游误差逐级传播，在图像重叠不足、纹理弱、运动过小时极易失败。VGGSfM（Meta AI × 牛津 VGG）提出**首个每个组件都完全可微、可以端到端训练的深度 SfM 管线**，对流水线的三个核心环节做了重构：（1）以深度 2D 点跟踪（基于 CoTracker 微调的 track predictor）直接从图像序列提取像素级精确的跨视图轨迹，取代"成对匹配 → 轨迹拼接"的链式流程，从源头消除两两匹配的误差累积；（2）摒弃增量式逐一注册图像的做法，由相机 Transformer 基于图像与轨迹特征**一次性同时回归所有相机位姿**，并利用两视图对极几何（本质矩阵分解）提供可微的位姿初始化；（3）将 BA 本身实现为**可微捆绑调整层**（基于 Levenberg–Marquardt 的可微求解器），与相机和 3D 点三角化联合端到端优化。方法在 CO3D、IMC Phototourism、ETH3D 三个主流基准上取得 SOTA，并在 CVPR 2024 IMC Challenge 相机位姿估计赛道排名第一；开源 v2.0 版本支持滑窗处理 1000+ 帧序列、动态物体过滤、稠密深度导出，并可直接对接 Gaussian Splatting 训练。VGGSfM 是同组后续 VGGT（本文档 2026-04-27 收录）的直接前身——第一作者 Jianyuan Wang 先以本工作证明"可微几何组件 + 深度网络"可以完整替代手工 SfM 流水线，随后在 VGGT 中把整条管线进一步压缩为单个前馈 Transformer，构成了前馈视觉几何路线的关键演进链条。
+
+**亮点**：
+
+1. **首个全可微端到端深度 SfM 管线，用可学习组件替代整条手工流水线**：跟踪、相机回归、三角化、BA 全部可微，整条管线端到端训练——不同于此前"深度模块增强个别环节、整体管线仍不可微"的路线（如 VGGSfM 之前的主流做法），梯度可以跨越全部阶段传播，摆脱多阶段流水线的误差级联与脆弱性
+2. **深度点跟踪取代"成对匹配 → 轨迹拼接"，从源头消除链式匹配误差**：直接输出像素级精确的多视图一致轨迹（基于 CoTracker 微调），无需在图像对之间链式拼接对应关系；同时相机位姿由 Transformer 一次性全局回归（配本质矩阵分解的可微初始化），不再依赖增量式注册的先后顺序
+3. **三基准 SOTA + IMC Challenge 第一名，是前馈视觉几何路线承前启后的关键一环**：CO3D / IMC Phototourism / ETH3D 全部达到 SOTA，CVPR 2024 IMC Challenge 相机位姿赛道排名第一；作为 VGGT 的直接前身（同一第一作者），它验证了"几何求解可微化"的可行性，为后续单模型前馈推理（VGGT、π³ 等本文档已收录工作）铺平了道路
