@@ -40,6 +40,7 @@
 - **LightGaussian**（2026-09-23）— 全局显著性剪枝 + SH 蒸馏 + VecTree 量化三步压缩管线，平均 15× 存储缩减、139→215 FPS 加速且质量几乎无损 · [NeurIPS 2024 Spotlight](https://arxiv.org/abs/2311.17245)
 - **HAC**（2026-10-21）— 哈希网格辅助上下文建模 + 自适应量化 + 高斯熵编码，3DGS 存储压缩超 75×、较 Scaffold-GS 再降 11× 且保真度更高 · [ECCV 2024](https://arxiv.org/abs/2403.14530)
 - **BG-Triangle**（2026-11-06）— 贝塞尔三角形矢量曲面 × 高斯概率模型的混合三维表示，不连续感知渲染保留锐利边界，极少基元数量达到 3DGS 可比质量，KU Leuven × 上海科技大学 · [CVPR 2025](https://arxiv.org/abs/2503.13961)
+- **Hierarchical 3DGS**（2026-11-16）— 原版 3DGS 原班人马把高斯泼溅推向城市级场景：分治 chunk 训练 + 层次合并 + LOD 实时渲染，数万张图像、数公里轨迹的采集首次实时漫游，显存预算自适应细节粒度 · [SIGGRAPH 2024 / ACM TOG](https://arxiv.org/abs/2406.12080)
 
 ### 🌧️ 三、3DGS 场景鲁棒性（恶劣条件重建）
 
@@ -84,6 +85,7 @@
 - **FLARE**（2026-10-28）— 从未标定稀疏视图（2-8 张）前馈推断相机位姿与三维几何，级联学习范式以位姿为桥梁条件化几何与外观学习，几何重建与新视角合成联合优化，推理低于 0.5 秒，浙大 × 蚂蚁集团 × 牛津 × 斯坦福 · [CVPR 2025](https://arxiv.org/abs/2502.12138)
 - **SpatialTracker**（2026-11-02）— 把像素跟踪从 2D 图像空间搬到 3D 空间：单目深度先验抬升 + triplane 场景表征 + Transformer 迭代更新 3D 轨迹，ARAP 刚性约束 + 自监督刚性嵌入聚类刚性部件，TAP-Vid/BADJA/PointOdyssey SOTA，浙大 × 蚂蚁集团 × UC Berkeley · [CVPR 2024 Highlight](https://arxiv.org/abs/2404.04319)
 - **VGGSfM**（2026-11-13）— 首个全可微端到端深度 SfM 管线，深度点跟踪取代成对匹配链、一次性回归全部相机、可微 BA 层端到端训练，CO3D / IMC Phototourism / ETH3D 三基准 SOTA，Meta AI × 牛津 VGG · [CVPR 2024](https://arxiv.org/abs/2312.04563)
+- **MapAnything**（2026-11-20）— 统一 Transformer 前馈模型：图像 + 任意可选几何输入（内参/位姿/深度/部分重建）一次前向回归度量尺度三维场景与相机，因子化表示（深度图 + 局部光线图 + 位姿 + 全局尺度因子）单模型覆盖 12+ 三维视觉任务，2~100 视图稠密重建 SOTA，Meta Reality Labs × CMU · [3DV 2026](https://arxiv.org/abs/2509.13414)
 
 ### 🎬 六、4D 动态场景重建（4D Dynamic Scene Reconstruction）
 
@@ -141,6 +143,7 @@
 - **PartCrafter**（2026-09-22）— 首个单图端到端联合生成多个语义可分解三维网格部件的结构化生成模型，组合式隐空间 + 层级注意力，北大 × CMU × ByteDance · [NeurIPS 2025](https://arxiv.org/abs/2506.05573)
 - **CLAY**（2026-10-22）— 3D 原生 1.5B 参数隐空间扩散 Transformer 大模型，多分辨率 VAE 编码神经场几何 + 多视角材质扩散生成 2K PBR 纹理，SIGGRAPH 2024 最佳论文提名 · [SIGGRAPH 2024](https://arxiv.org/abs/2406.13897)
 - **Wonder3D**（2026-11-11）— 跨域扩散模型联合生成几何纹理一致的多视图 RGB 与法线图 + 法线融合引导 SDF 重建，2~3 分钟从单图生成高保真带纹理网格，香港大学 × 清华大学 × 马普所 · [CVPR 2024](https://arxiv.org/abs/2310.15008)
+- **OmniPart**（2026-11-19）— 部件感知 3D 生成新范式：自回归包围盒结构规划 + 空间条件整流流并行合成全部可编辑部件，语义解耦与结构内聚兼得，香港大学 × VAST · [SIGGRAPH Asia 2025](https://arxiv.org/abs/2507.06165)
 
 ### 🪟 九、3DGS 透明表面建模（Transparent Surface Modeling）
 
@@ -212,6 +215,7 @@
 - **RDT-1B**（2026-10-29）— 全球最大双臂操作扩散基础模型（1.2B 参数），物理可解释统一动作空间统一异构机器人动作表示，可扩展 Transformer 捕捉机器人动作数据的高频非线性，1~5 条演示即可学会新技能，清华 TSAIL · [ICLR 2025](https://arxiv.org/abs/2410.07864)
 - **3D Diffuser Actor**（2026-11-03）— 首个统一扩散策略与 3D 场景表征的操作策略：噪声末端轨迹被 token 化进 3D 场景，用 3D 相对位置注意力与视觉/语言 token 联合推理，RLBench 多视图绝对 +18.1%、单视图 +13.1%，CALVIN +9%，CMU · [CoRL 2024](https://arxiv.org/abs/2402.10885)
 - **HumanPlus**（2026-11-09）— 人形机器人全栈系统：仿真 RL 低层策略 sim-to-real 后仅用单 RGB 相机实时跟随人体全身与手部运动（shadowing），以 shadowing 为遥操作接口采集全身真机数据，≤40 条演示自主完成穿鞋、叠衣、货架取物等任务（成功率 60-100%），斯坦福 · [CoRL 2024](https://arxiv.org/abs/2406.10454)
+- **RoboCasa**（2026-11-17）— 大规模厨房场景通用机器人仿真框架：120 厨房场景 + 2500+ 物体资产由文生 3D/文生图模型增强多样性，GPT-4 指导生成 100 个复合任务，人类演示 + MimicGen 式自动轨迹生成放大数据规模并验证合成数据 Scaling Law，UT Austin × NVIDIA · [RSS 2024](https://arxiv.org/abs/2406.02523)
 
 ### 🌊 十六、Flow Matching 生成（Flow Matching）
 
@@ -220,6 +224,7 @@
 - **ReinFlow**（2026-10-12）— 首个能稳定微调一系列流匹配策略的在线 RL 框架，向确定性流注入可学习噪声转为离散马尔可夫过程实现精确似然计算，足式运动奖励平均净增 135.4%、较 DPPO 省 82.6% 墙钟时间，CMU × 清华 × NUS · [NeurIPS 2025](https://arxiv.org/abs/2505.22094)
 - **MeshFlow**（2026-10-30）— MeshVAE 将连续顶点与离散拓扑压缩进无量化连续隐空间（token 向量数较朴素 tokenizer 少 72 倍），Rectified Flow DiT 并行生成全部顶点与连接，较最快自回归网格生成器提速 18 倍，Meta AI × 港科大 · [CVPR 2026 Highlight](https://arxiv.org/abs/2606.04621)
 - **Self Forcing**（2026-11-04）— 训练时以 KV cache 自回归 rollout 模拟推理、用整段视频分布匹配损失弥合自回归视频扩散的训练-测试鸿沟，单张 H100 实现 17 FPS、0.69 秒首帧延迟的实时流式生成，Adobe Research × UT Austin · [NeurIPS 2025 Spotlight](https://arxiv.org/abs/2506.08009)
+- **MeanFlow**（2026-11-18）— 用平均速度场取代流匹配的瞬时速度场，由平均-瞬时速度恒等式从头训练单步生成模型，ImageNet 256×256 上 1-NFE FID 3.43（较此前最佳提升近 70%），无需预训练/蒸馏/课程学习，MIT × CMU（何恺明团队）· [NeurIPS 2025 Oral](https://arxiv.org/abs/2505.13447)
 
 ---
 
@@ -2898,3 +2903,109 @@
 1. **首个全可微端到端深度 SfM 管线，用可学习组件替代整条手工流水线**：跟踪、相机回归、三角化、BA 全部可微，整条管线端到端训练——不同于此前"深度模块增强个别环节、整体管线仍不可微"的路线（如 VGGSfM 之前的主流做法），梯度可以跨越全部阶段传播，摆脱多阶段流水线的误差级联与脆弱性
 2. **深度点跟踪取代"成对匹配 → 轨迹拼接"，从源头消除链式匹配误差**：直接输出像素级精确的多视图一致轨迹（基于 CoTracker 微调），无需在图像对之间链式拼接对应关系；同时相机位姿由 Transformer 一次性全局回归（配本质矩阵分解的可微初始化），不再依赖增量式注册的先后顺序
 3. **三基准 SOTA + IMC Challenge 第一名，是前馈视觉几何路线承前启后的关键一环**：CO3D / IMC Phototourism / ETH3D 全部达到 SOTA，CVPR 2024 IMC Challenge 相机位姿赛道排名第一；作为 VGGT 的直接前身（同一第一作者），它验证了"几何求解可微化"的可行性，为后续单模型前馈推理（VGGT、π³ 等本文档已收录工作）铺平了道路
+
+### 2026-11-16｜A Hierarchical 3D Gaussian Representation for Real-Time Rendering of Very Large Datasets（Hierarchical 3DGS：超大规模数据集实时渲染的层次化三维高斯表示）
+
+**A Hierarchical 3D Gaussian Representation for Real-Time Rendering of Very Large Datasets**
+**层次化三维高斯表示：超大规模数据集的实时渲染**
+
+**方向**：3DGS 渲染加速与结构优化（大规模场景 / Level-of-Detail）　**来源**：ACM Transactions on Graphics 43(4)（SIGGRAPH 2024）　**机构**：Inria（FUNGRAPH）× 维也纳工业大学
+
+- **作者**：Bernhard Kerbl*（原版 3DGS 第一作者）, Andreas Meuleman*（* 同等贡献）, Georgios Kopanas, Michael Wimmer, Alexandre Lanvin, George Drettakis
+- **链接**：[arXiv:2406.12080](https://arxiv.org/abs/2406.12080) | 项目主页：[repo-sam.inria.fr/fungraph/hierarchical-3d-gaussians](https://repo-sam.inria.fr/fungraph/hierarchical-3d-gaussians/) | 代码：[github.com/graphdeco-inria/hierarchical-3d-gaussians](https://github.com/graphdeco-inria/hierarchical-3d-gaussians) | 录用核实：官方仓库 bibtex 标注 ACM Transactions on Graphics, vol. 43, no. 4, July 2024（SIGGRAPH 2024 期刊版）
+
+![Hierarchical 3DGS teaser：数公里轨迹的大规模采集数据经层次化 LOD 表示实现实时渲染，显存预算内自适应选择细节层级](https://km.sankuai.com/api/file/cdn/2756902383/264744779983?contentType=0&isNewContent=false)
+
+**核心内容**：3D Gaussian Splatting 的显存占用随场景规模线性增长，原版方法只能处理单卡可容纳的小型场景——面对数万张图像、轨迹绵延数公里的城市级采集数据，训练和实时渲染都会崩溃。本文由 3DGS 原作者团队（Inria FUNGRAPH，Kerbl 等）提出层次化 3D 高斯表示，给 3DGS 补上图形学经典的 Level-of-Detail（LOD）机制：（1）**分治训练**——用 COLMAP hierarchical mapper 把超大规模采集切分为若干独立 chunk，每个 chunk 单独训练 3DGS 并可多机并行，针对大规模采集覆盖稀疏的问题调整训练流程并引入单目深度正则（DPT / Depth Anything V2）稳定优化；（2）**层次构建与合并优化**——先训练一个全局粗粒度"脚手架"（scaffold）场景作为远景层级，再把各 chunk 的高斯自底向上合并为层次树，叶节点为 chunk 内原始高斯，中间节点存放合并产生的粗粒度高斯，并对中间节点做进一步优化提升视觉质量；（3）**LOD 实时渲染**——渲染时按视点距离与显存预算自动选择加载的层级，层级间平滑过渡避免跳变，细节粒度参数 tau 与 VRAM 预算联动：预算不足时自动调粗粒度而非崩溃。整套方案在轨迹达数公里、持续 1 小时、数万张图像的真实采集上实现了实时漫游，且采集只需普通低成本设备。配套开源了完整训练/渲染管线（含 COLMAP 层级建图、chunk 并行训练脚本、SIBR 层次查看器）与 SmallCity 大规模数据集，是 3DGS 走向城市级数字资产与实景漫游的关键工作。
+
+**亮点**：
+
+1. **原版 3DGS 原班人马把高斯泼溅推向城市级场景，首次实现数公里轨迹的实时漫游**：分治 chunk 训练突破单卡显存对场景规模的硬限制，层次合并 + 中间节点高斯优化让粗层级也有合格视觉质量——数万张图像、1 小时采集的数据从此可以像游戏场景一样实时漫游，且保持高视觉保真度
+2. **为 3DGS 补全经典图形学的 LOD 机制：层级选择 + 平滑过渡 + 显存预算自适应**：渲染时按视点距离自动在"叶节点原始高斯 ↔ 中间节点合并高斯 ↔ 脚手架远景"之间切换，层级间平滑过渡消除 LOD 跳变；细节粒度 tau 与 VRAM 预算联动自动调节，同一模型可适配从高端 GPU 到低配设备的算力差异，这是 3DGS 相比传统网格管线长期缺失的一环
+3. **TOG/SIGGRAPH 2024 正式录用 + 工程完整度极高的开源标杆**：完整开源从 COLMAP 层级建图、chunk 并行训练、层次合并到实时查看器的全流程，并附带大规模真实采集数据集；与 Octree-GS 等结构化 LOD 工作共同确立了 3DGS 大场景方向的技术基线，其"分治 + 层次 + LOD"框架已成为城市级 3DGS 数字资产管线的事实参照
+
+### 2026-11-17｜RoboCasa: Large-Scale Simulation of Everyday Tasks for Generalist Robots（RoboCasa：面向通用机器人的大规模日常任务仿真）
+
+**RoboCasa: Large-Scale Simulation of Everyday Tasks for Generalist Robots**
+**RoboCasa：面向通用机器人的大规模日常任务仿真**
+
+**方向**：机器人（机器人学习仿真平台 / 通才机器人策略）　**来源**：Robotics: Science and Systems（RSS 2024）　**机构**：UT Austin × NVIDIA
+
+- **作者**：Soroush Nasiriany, Abhiram Maddukuri, Lance Zhang, Adeet Parikh, Aaron Lo, Abhishek Joshi, Ajay Mandlekar, Yuke Zhu
+- **链接**：[arXiv:2406.02523](https://arxiv.org/abs/2406.02523) | 项目主页：[robocasa.ai](https://robocasa.ai/) | 代码：[github.com/robocasa/robocasa](https://github.com/robocasa/robocasa) | 录用核实：官方项目页 bibtex 标注 Robotics: Science and Systems (RSS), 2024
+
+![RoboCasa teaser：大规模厨房场景仿真框架，支持移动操作平台与人形机器人等多构型执行日常任务](https://km.sankuai.com/api/file/cdn/2756902383/265030964099?contentType=0&isNewContent=false)
+
+**核心内容**：机器人学习的 Scaling Law 一直受限于真机数据稀缺——遥操作采集成本高昂，机器人数据集规模比 NLP / 视觉语料小了几个数量级。UT Austin 与 NVIDIA 的 RoboCasa 主张用高保真物理仿真来规模化机器人学习的环境、任务与数据，框架由四大支柱构成：（1）**多样资产**——120 个厨房场景、2500+ 物体（150+ 类别，来源含 Objaverse、LightWheel 与 Luma AI 文生 3D 模型），并用 MidJourney 文生图模型生成墙面/地面/台面/柜面共 400 种纹理做视觉域随机化；（2）**交互式家具与电器**——微波炉门、灶台旋钮等铰接对象支持真实状态变化，机器人可执行开合与扭转等交互；（3）**跨本体支持**——兼容单臂移动平台、人形机器人、带臂四足等多种构型；（4）**任务体系**——围绕 pick&place、开关门/抽屉、旋钮、按钮、插入、导航等 10 项基础技能设计原子任务，并用 GPT-4 指导生成长时程复合任务（备餐、冲咖啡、补货等），共 100 个系统化评测任务。数据方面提供高质量人类演示，并集成 MimicGen 式自动轨迹生成以极低人力成本放大演示规模。实验证明：用合成数据做大规模模仿学习呈现清晰的 scaling 趋势（Diffusion Policy 随合成数据量增长性能单调提升），且仿真训练的策略展现出真机迁移潜力。RoboCasa 已完整开源，成为通才机器人操作研究的主流评测平台之一；其后续版本 RoboCasa365（ICLR 2026）进一步扩展到 365 任务、2500 厨房场景与 2200+ 小时演示数据，持续作为通才机器人策略训练与评测的基座。
+
+**亮点**：
+
+1. **生成式 AI × 机器人仿真的代表之作：用 text-to-3D / text-to-image / LLM 系统性放大环境与任务多样性**——物体资产来自文生 3D 模型（Luma AI）、场景纹理来自文生图模型（MidJourney）、复合任务由 GPT-4 生成，把"造仿真环境"从手工建模变成生成式流水线，120 场景 + 2500 物体 + 100 任务的规模在同期操作仿真框架中领先
+2. **人类演示 + MimicGen 式自动轨迹生成，验证仿真数据 Scaling Law**——少量人类演示经自动轨迹生成大幅放大后训练 Diffusion Policy，性能随合成数据量单调提升，并展示真机迁移潜力，为"机器人数据从哪来"这一瓶颈问题提供了可规模化的答案
+3. **RSS 2024 正式发表 + 开源生态标杆**——完整开源框架、资产与数据，已成为通用机器人操作 / VLA 训练的主流 benchmark 之一；后续 RoboCasa365（ICLR 2026）扩展至 365 任务、2500 场景、2200+ 小时演示数据并上线公开 leaderboard，持续作为通才机器人策略评测的社区基座
+
+### 2026-11-18｜Mean Flows for One-step Generative Modeling（MeanFlow：面向单步生成建模的平均流）
+
+**Mean Flows for One-step Generative Modeling**
+**MeanFlow：面向单步生成建模的平均流**
+
+**方向**：Flow Matching 生成（单步生成 / 流匹配基础理论）　**来源**：NeurIPS 2025 Oral　**机构**：MIT × CMU（何恺明团队）
+
+- **作者**：Zhengyang Geng, Mingyang Deng, Xingjian Bai, J. Zico Kolter, Kaiming He
+- **链接**：[arXiv:2505.13447](https://arxiv.org/abs/2505.13447) | 代码：[github.com/Gsunshine/meanflow](https://github.com/Gsunshine/meanflow) | 录用核实：OpenReview 收录记录标注 NeurIPS 2025 oral
+
+![MeanFlow teaser：MeanFlow 1-NFE 模型在 ImageNet 256×256 上的类条件生成样本](https://km.sankuai.com/api/file/cdn/2756902383/265248544006?contentType=0&isNewContent=false)
+
+![MeanFlow 概念图：左侧为逐样本瞬时速度场（轨迹弯曲），右侧为全局一致的平均速度场（轨迹近似直线、可一步直达）](https://km.sankuai.com/api/file/cdn/2756902383/265247426741?contentType=0&isNewContent=false)
+
+**核心内容**：流匹配（Flow Matching）已成为图像、视频与 3D 生成的主流建模范式，但它建模的是**瞬时速度**——生成必须沿 ODE 数值积分多步求解，速度与质量的矛盾长期存在。何恺明团队（MIT × CMU）的 MeanFlow 从根上换了一个视角：不用瞬时速度刻画流场，而是改用**平均速度**——时间区间 [r,t] 上位移与间隔之比，它本身就是把 z_r 一步带到 z_t 的映射。作者推导出一个简洁的 **MeanFlow 恒等式**：平均速度 u(z_t, r, t) 与瞬时速度 v 之间满足 u = v − (t−r)·du/dt（对 t 求导、r 视为常量，由微积分基本定理得到），这条恒等式把"可积分但难显式计算"的平均速度转化为"瞬时速度 + 一阶时间导数"的可监督目标，从而训练神经网络直接回归平均速度场。一旦 u 学好，采样就是**一次前向**：z_1 = u(z_0, 0, 1)，无需任何迭代积分。整个框架完全自包含——无需预训练教师、无需知识蒸馏、无需课程学习，从随机初始化端到端训练；作者还证明无分类器引导（CFG）可以自然融入平均速度场的定义，引导采样不增加任何额外 NFE。实验上，MeanFlow 在 ImageNet 256×256 类条件生成上以 1-NFE 取得 FID 3.43，较此前单步扩散/流模型最佳纪录（Shortcut-XL 的 10.60）相对提升近 70%，大幅缩小了一步模型与多步模型的差距。该工作确立了"平均速度场"这一新的生成建模基础原语，后续 Improved MeanFlow（iMF）进一步将 1-NFE FID 推进到 1.72。
+
+**亮点**：
+
+1. **范式级创新：用"平均速度"取代"瞬时速度"重新定义流匹配的训练目标**——一条简洁的 MeanFlow 恒等式（u = v − (t−r)·du/dt）把不可显式计算的平均速度变成可监督目标，让网络直接学习"一步走完流"的映射；这是继 DDPM、Consistency Model 之后对单步生成基础理论的一次重写，公式极简却带来系统性的性能跃迁
+2. **完全自包含的单步 SOTA：1-NFE FID 3.43，较此前最佳提升近 70%**——无需预训练教师、蒸馏或课程学习，从零端到端训练即超越所有依赖预训练/蒸馏的单步方法；CFG 被内建进平均速度场定义，引导采样不付出额外前向开销，"少步/单步 + 高质量 + 可引导"三者兼得
+3. **影响深远的基础原语 + 顶会 Oral 认可**——NeurIPS 2025 Oral 收录，代码开源；"平均速度场"已被后续工作快速继承（Improved MeanFlow 将 1-NFE FID 推至 1.72、被流匹配机器人策略与视频生成等多个方向借鉴），是近两年流匹配基础理论方向引用与讨论度最高的工作之一
+
+### 2026-11-19｜OmniPart: Part-Aware 3D Generation with Semantic Decoupling and Structural Cohesion（OmniPart：语义解耦与结构内聚的部件感知三维生成）
+
+**OmniPart: Part-Aware 3D Generation with Semantic Decoupling and Structural Cohesion**
+**OmniPart：语义解耦与结构内聚的部件感知三维生成**
+
+**方向**：三维生成（3D Generation / 部件级结构化生成）　**来源**：SIGGRAPH Asia 2025　**机构**：香港大学 × VAST × 哈尔滨工业大学 × 浙江大学
+
+- **作者**：Yunhan Yang（杨运涵，港大博士生）, Yufan Zhou, Yuan-Chen Guo, Zi-Xin Zou, Yukun Huang, Ying-Tian Liu, Hao Xu, Ding Liang, Yan-Pei Cao, Xihui Liu（通讯：港大刘希慧教授 × VAST 首席科学家曹炎培博士）
+- **链接**：[arXiv:2507.06165](https://arxiv.org/abs/2507.06165) | 项目页：[omnipart.github.io](https://omnipart.github.io/) | 代码：[HKU-MMLab/OmniPart](https://github.com/HKU-MMLab/OmniPart) | 录用核实：VAST 官宣 SIGGRAPH Asia 2025 六篇满贯录用，OmniPart 为其中备受瞩目之作
+
+![OmniPart teaser：从单张 2D 图像与部件掩码出发，先规划部件包围盒结构，再同步生成全部高质量带纹理的独立部件，无缝融合为结构协调的完整对象](https://km.sankuai.com/api/file/cdn/2756902383/265452806988?contentType=0&isNewContent=false)
+
+![OmniPart 两阶段模型设计概览：阶段一自回归结构规划（2D 图像 + 掩码 → 3D 部件包围盒序列），阶段二空间条件整流流在规划布局内并行合成全部部件的几何与纹理](https://km.sankuai.com/api/file/cdn/2756902383/265458992477?contentType=0&isNewContent=false)
+
+**核心内容**：游戏制作、动画、3D 打印等下游应用真正需要的是"部件可分"的三维资产（汽车拆成车身与可滚动车轮、椅子拆成椅腿椅背），但现有 3D 生成模型几乎都输出一体化（monolithic）网格，内部结构完全不可见、不可编辑。OmniPart 把部件级生成解耦为两个协同阶段：**阶段一「可控结构规划」**——一个基于 Transformer 的自回归模型从单张 2D 图像出发，生成可变长度的 3D 部件包围盒（bounding box）序列，完成对物体高级空间布局的解构与规划；关键设计是用户可以用任意粒度的 2D 部件掩码（part masks）引导部件分解——掩码不要求与部件一一对应、无需任何语义标注，即可直观控制"拆到多细"。**阶段二「空间条件部件合成」**——将一个大规模预训练的整体 3D 生成器（整流流 rectified flow 模型）适配为空间条件版本：以规划好的包围盒布局为条件，在整体形状的稀疏体素内并行去噪所有部件的几何与纹理，一次前向同步生成全部部件；并配合体素丢弃（voxel discarding）机制清空部件边界之外的空间，确保部件间边界干净、互不粘连。最终每个部件在语义上独立可寻址、可单独编辑（局部重生成、材质分配、动画绑定），几何上又能无缝组装成结构稳定的完整对象，实现了"语义解耦（semantic decoupling）与结构内聚（structural cohesion）"的精妙平衡。
+
+**亮点**：
+
+1. **把部件级生成解耦为"先规划、后生成"两阶段，首次实现免标注的部件粒度控制**——自回归 Transformer 先产出可编辑的 3D 部件包围盒蓝图，再由生成器填充内容；用户仅需提供任意粒度的 2D 掩码即可决定部件分解方式，掩码无需与部件一一对应、不需要任何语义标注，相比端到端联合生成路线多出显式、可干预的结构层
+2. **大模型复用式的高效适配：预训练整体生成器改造为空间条件整流流，全部部件并行同步合成**——不从头训练部件生成器，而是继承大规模整体 3D 生成先验并以包围盒布局做空间引导；voxel discarding 机制清空部件边界外体素，保证并行合成下部件边界依然干净，避免逐部件串行生成的误差累积与多倍前向开销
+3. **与 PartCrafter 形成部件级生成两条技术路线的对照，工业落地信号明确**——本文档 9 月收录的 PartCrafter（NeurIPS 2025）走端到端联合生成多部件路线，OmniPart 则引入显式结构规划层（自回归包围盒蓝图），用户可在生成前干预部件分解粒度与布局，工程可控性更强；VAST（Tripo 底层团队）六篇论文满贯入选 SIGGRAPH Asia 2025，部件级 3D 生成正快速走向游戏与动画资产管线的生产实践
+
+### 2026-11-20｜MapAnything: Universal Feed-Forward Metric 3D Reconstruction（MapAnything：通用前馈度量三维重建）
+
+**MapAnything: Universal Feed-Forward Metric 3D Reconstruction**
+**MapAnything：通用前馈度量三维重建**
+
+**方向**：视觉几何基础模型（Visual Geometry Foundation Models / 前馈度量重建）　**来源**：3DV 2026（IEEE International Conference on 3D Vision）　**机构**：Meta Reality Labs × 卡内基梅隆大学（CMU）
+
+- **作者**：Nikhil Keetha（CMU，一作）, Norman Müller, Johannes L. Schönberger, Lorenzo Porzi, Yuchen Zhang, Tobias Fischer, Arno Knapitsch, Duncan Zauss, Ethan Weber, Nelson Antunes, Jonathon Luiten, Manuel Lopez-Antequera, Samuel Rota Bulò, Christian Richardt, Deva Ramanan, Sebastian Scherer, Peter Kontschieder
+- **链接**：[arXiv:2509.13414](https://arxiv.org/abs/2509.13414) | 项目页：[map-anything.github.io](https://map-anything.github.io/) | 代码：[facebookresearch/map-anything](https://github.com/facebookresearch/map-anything) | 录用核实：arXiv 页 comment 与项目页 BibTeX 均标注 3DV 2026
+
+![MapAnything teaser：统一前馈 Transformer 接收一张或多张图像与任意可选几何输入（相机位姿、内参、深度图），一次前向直接回归带相机信息的度量尺度三维重建，支持超过 12 种三维重建任务](https://km.sankuai.com/api/file/cdn/2756902383/265669872016?contentType=0&isNewContent=false)
+
+![MapAnything 架构总览：图像与因子化几何输入（射线图、深度）编码进统一隐空间，patch 特征与广播全局特征经帧/全局交替注意力 Transformer 处理，多任务预测头输出射线图、深度、相机位姿与度量尺度因子](https://km.sankuai.com/api/file/cdn/2756902383/265668828466?contentType=0&isNewContent=false)
+
+**核心内容**：三维视觉长期由"一任务一模型"的专家前馈模型主导——为无约束 SfM 设计的模型无法直接用于需要内参的 MVS，单目深度模型做不了相机定位，异构数据集（有的只有深度真值、有的只有位姿真值）也难以被单一模型统一消化。Meta Reality Labs × CMU 的 MapAnything 以"通用三维重建骨干网络"为目标：一个统一 Transformer 前馈模型，接收 1 到数百张图像，并可选接受相机内参（射线方向）、相机位姿、深度乃至部分重建结果等任意几何输入子集，一次前向直接回归**度量尺度（metric）**的三维场景几何与相机参数。核心设计是**因子化场景表示**——把多视图场景几何分解为深度图 + 局部光线图 + 相机位姿 + 一个全局尺度因子：前三者描述各视图的局部几何与相对对齐，最后的尺度因子把局部重建统一升级为全局一致的度量坐标系，将"局部几何回归"与"全局对齐"解耦。训练侧统一了多数据集的监督接口，并配合输入模态随机丢弃（modality dropout）增强，单一模型即可覆盖未标定 SfM、标定 MVS、单目深度估计、相机标定/定位、深度补全等 12+ 三维视觉任务（理论支持 2^6=64 种输入组合）。实验上，MapAnything 在 2~100 视图的稠密多视图重建上取得 SOTA；消融显示通用联合训练不仅不牺牲精度，还比分别训练专家模型更高效；与 VGGT、π³、DA3 等最新前馈模型对比，速度与显存曲线俱佳且训练数据量更少。模型权重（含 Apache 开源版）、代码与多数据集训练配置全部开放。
+
+**亮点**：
+
+1. **因子化场景表示：把"局部几何回归"与"全局对齐"解耦，度量尺度一个因子搞定**——深度图 + 局部光线图 + 相机位姿 + 全局尺度因子的表示让各视图预测保持局部独立，再由单一 scale factor 升级为全局一致的度量坐标系；消融证实该设计优于直接回归全局点图的方案，兼顾精度、显存与百视图扩展性
+2. **输入端任意组合 + modality dropout，单模型通吃 12+ 任务**——内参、位姿、深度、部分重建均可选输入也可完全缺席，模态丢弃训练让一个模型学会在"什么都有"与"只有图像"之间任意切换（64 种输入组合），覆盖未标定 SfM、标定 MVS、单目深度、相机定位、深度补全等任务，以一顶多替代整队专家模型
+3. **"3D 领域通用骨干网络"的实证与开源**——与为单一任务特训的专家模型逐一对比，通用模型性能持平或更优且联合训练效率更高；2~100 视图稠密重建 SOTA，对比 VGGT/π³/DA3 等最新前馈模型在速度与显存上占优且训练数据更少；权重、代码、训练配置全部开源（含 Apache 许可版），为三维重建的"ViT 时刻"铺路
