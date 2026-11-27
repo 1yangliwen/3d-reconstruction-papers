@@ -19,6 +19,7 @@
 - **TokenSplat**（2026-08-19）— Token 级语义对齐在特征空间中实现跨视图融合，非对称双流解码器显式解耦位姿线索与场景语义，RE10K PSNR 26.15 · [CVPR 2026](https://arxiv.org/abs/2603.00697)
 - **SPFSplat**（2026-08-21）— 首个完全无位姿监督的自监督 3DGS 框架，训练与推理均不需要真值位姿，重投影损失自监督几何约束 · [ICCV 2025 Highlight](https://arxiv.org/abs/2508.01171)
 - **SR3R**（2026-08-28）— 将 3D 超分辨率重新定义为前馈映射，自主学习 3D 特有高频先验，仅两张 LR 图 1.7 秒预测 HR 3DGS · [CVPR 2026](https://arxiv.org/abs/2602.24020)
+- **DepthSplat**（2026-11-27）— 预训练单目深度先验（Depth Anything）与多视图代价体积早期融合，攻克遮挡/弱纹理失效区域，深度估计与前馈 3DGS 新视角合成双任务 SOTA，并反将 3DGS 用作深度模型的无监督预训练目标，ETH Zürich · [CVPR 2025](https://arxiv.org/abs/2410.13862)
 
 ### 🔶 二、3DGS 渲染加速与结构优化
 
@@ -98,6 +99,7 @@
 - **L4GM**（2026-09-17）— 首个 4D 大型重建模型，单次前馈约 1 秒从单目视频生成可动画的逐帧 3D 高斯资产，自建 1200 万视频 / 3 亿帧训练数据，NVIDIA × 多伦多大学 × MIT · [NeurIPS 2024](https://arxiv.org/abs/2406.10324)
 - **MoSca**（2026-10-13）— 4D 运动脚手架：无位姿单目日常视频的全自动 4D 重建系统，稀疏 6-DoF 轨迹图编码形变 + 高斯全局融合，动态渲染基准 SOTA，宾夕法尼亚大学 × 斯坦福大学 · [CVPR 2025](https://arxiv.org/abs/2405.17421)
 - **SC-GS**（2026-11-12）— 稀疏控制点驱动动态高斯运动场：约 512 个控制点学习紧凑 6-DoF 变换基，ARAP 正则保证局部刚性，动态视角合成 SOTA 且支持外观保持的运动编辑，香港大学 × VAST × 浙江大学 · [CVPR 2024](https://arxiv.org/abs/2312.14937)
+- **OmniRe**（2026-11-24）— 驾驶场景全要素动态重建：动态场景图为车辆/行人（SMPL 关节高斯）/骑行者分配局部规范空间表征，Waymo 大幅超越 SOTA，支持 60 Hz 可编辑实时仿真，配套 DriveStudio 开源基线库，上海交大 × NVIDIA · [ICLR 2025 Spotlight](https://arxiv.org/abs/2408.16760)
 
 ### 📡 七、SLAM / 实时三维重建（SLAM / Real-Time 3D Reconstruction）
 
@@ -216,6 +218,7 @@
 - **3D Diffuser Actor**（2026-11-03）— 首个统一扩散策略与 3D 场景表征的操作策略：噪声末端轨迹被 token 化进 3D 场景，用 3D 相对位置注意力与视觉/语言 token 联合推理，RLBench 多视图绝对 +18.1%、单视图 +13.1%，CALVIN +9%，CMU · [CoRL 2024](https://arxiv.org/abs/2402.10885)
 - **HumanPlus**（2026-11-09）— 人形机器人全栈系统：仿真 RL 低层策略 sim-to-real 后仅用单 RGB 相机实时跟随人体全身与手部运动（shadowing），以 shadowing 为遥操作接口采集全身真机数据，≤40 条演示自主完成穿鞋、叠衣、货架取物等任务（成功率 60-100%），斯坦福 · [CoRL 2024](https://arxiv.org/abs/2406.10454)
 - **RoboCasa**（2026-11-17）— 大规模厨房场景通用机器人仿真框架：120 厨房场景 + 2500+ 物体资产由文生 3D/文生图模型增强多样性，GPT-4 指导生成 100 个复合任务，人类演示 + MimicGen 式自动轨迹生成放大数据规模并验证合成数据 Scaling Law，UT Austin × NVIDIA · [RSS 2024](https://arxiv.org/abs/2406.02523)
+- **Mobile ALOHA**（2026-11-23）— 低成本全身遥操作系统：ALOHA 双臂 + Tracer 移动底盘 + "车随人走"位姿映射接口，约 3.2 万美元实现单人同步采集底盘+双臂演示数据，每任务 50 条演示 + 静态数据 co-training 自主完成炒虾装盘、乘电梯等长视距移动操作任务，斯坦福 · [CoRL 2024](https://arxiv.org/abs/2401.02117)
 
 ### 🌊 十六、Flow Matching 生成（Flow Matching）
 
@@ -3009,3 +3012,65 @@
 1. **因子化场景表示：把"局部几何回归"与"全局对齐"解耦，度量尺度一个因子搞定**——深度图 + 局部光线图 + 相机位姿 + 全局尺度因子的表示让各视图预测保持局部独立，再由单一 scale factor 升级为全局一致的度量坐标系；消融证实该设计优于直接回归全局点图的方案，兼顾精度、显存与百视图扩展性
 2. **输入端任意组合 + modality dropout，单模型通吃 12+ 任务**——内参、位姿、深度、部分重建均可选输入也可完全缺席，模态丢弃训练让一个模型学会在"什么都有"与"只有图像"之间任意切换（64 种输入组合），覆盖未标定 SfM、标定 MVS、单目深度、相机定位、深度补全等任务，以一顶多替代整队专家模型
 3. **"3D 领域通用骨干网络"的实证与开源**——与为单一任务特训的专家模型逐一对比，通用模型性能持平或更优且联合训练效率更高；2~100 视图稠密重建 SOTA，对比 VGGT/π³/DA3 等最新前馈模型在速度与显存上占优且训练数据更少；权重、代码、训练配置全部开源（含 Apache 许可版），为三维重建的"ViT 时刻"铺路
+
+### 2026-11-23｜Mobile ALOHA: Learning Bimanual Mobile Manipulation using Low-Cost Whole-Body Teleoperation（Mobile ALOHA：基于低成本全身遥操作的双臂移动操控学习）
+
+**Mobile ALOHA: Learning Bimanual Mobile Manipulation using Low-Cost Whole-Body Teleoperation**
+**Mobile ALOHA：基于低成本全身遥操作的双臂移动操控学习**
+
+**方向**：机器人（Robotics / 移动操作与具身智能）　**来源**：CoRL 2024（PMLR 270）　**机构**：斯坦福大学
+
+- **作者**：Zipeng Fu（一作）, Tony Z. Zhao（共同项目负责人）, Chelsea Finn（导师）
+- **链接**：[arXiv:2401.02117](https://arxiv.org/abs/2401.02117) | 项目页：[mobile-aloha.github.io](https://mobile-aloha.github.io/) | 代码：[MarkFzp/mobile-aloha](https://github.com/MarkFzp/mobile-aloha) | 录用核实：CoRL 2024 正式论文集收录（PMLR 270:4066-4083）
+
+![Mobile ALOHA teaser：在 ALOHA 双臂遥操作平台基础上加装 Tracer 移动底盘，操作员背负主端双臂支架随机器人行走，通过"车随人走"的位姿映射同时控制底盘与双臂，低成本实现全身遥操作数据采集](https://km.sankuai.com/api/file/cdn/2756902383/265963788172?contentType=0&isNewContent=false)
+
+![Mobile ALOHA 任务展示：炒虾装盘、打开双门墙柜收纳重锅、呼叫并乘坐电梯、水槽冲洗用过的锅等长视距双臂移动操作真机任务，每任务仅 50 条演示](https://km.sankuai.com/api/file/cdn/2756902383/265967154492?contentType=0&isNewContent=false)
+
+**核心内容**：模仿学习（行为克隆）已在桌面级操作上取得令人瞩目的成果，但真正有用的日常任务往往要求机器人同时具备移动性、双臂灵巧性与全身协调——把重锅放进吊柜、呼叫并乘坐电梯，这类"移动操作（mobile manipulation）"任务长期缺乏低成本的数据采集与学习方案：传统移动操作平台（如 PR2、TIAGo）造价超 20 万美元，VR/动捕/外骨骼等遥操作方案或昂贵、或难以同步控制底盘与双臂。斯坦福 Zipeng Fu、Tony Z. Zhao 与 Chelsea Finn 提出的 Mobile ALOHA 从硬件与学习两侧同时入手。硬件侧，在 ALOHA 双臂主从遥操作平台（约 2 万美元级）上加装 Tracer 移动底盘：操作员将装有主端双臂的支架背负在身上、跟随机器人行走，主从臂映射控制双臂灵巧操作，同时主臂支架相对底盘的位姿被映射为底盘的速度与转向（类似驾车转向），形成一套直觉的"车随人走"全身遥操作接口，单人即可同步采集底盘+双臂的全身演示数据，整套系统成本约 3.2 万美元。学习侧，使用 ACT（Action Chunking with Transformers）行为克隆，并发现与已有的静态 ALOHA 桌面数据 co-training（联合训练）是移动任务成功的关键：每任务仅 50 条演示，co-training 可将成功率最多提升约 90%，使机器人能自主完成炒虾并装盘、打开双门墙柜收纳重锅、呼叫并乘坐电梯、在水槽下冲洗用过的锅等长视距双臂移动任务。硬件图纸、代码与全部演示数据开源，Mobile ALOHA 成为移动操作与具身智能研究引用最广的低成本平台之一。
+
+**亮点**：
+
+1. **低成本全身遥操作：移动操作数据采集的"平权"时刻**——ALOHA 双臂 + Tracer 底盘 + "车随人走"位姿映射接口，约 3.2 万美元即可复制的整套系统替代 20 万美元级传统平台，操作员步行跟随即可同步采集底盘与双臂的全身演示数据，把全身遥操作从昂贵专用设备变成"攒得起的"开源硬件
+2. **Co-training 是移动任务成功的关键**——每任务仅 50 条演示，静态桌面 ALOHA 数据与移动数据联合训练将成功率最多提升约 90%，仅用移动演示训练则成功率显著更低；揭示了小数据模仿学习中"跨场景数据协同"的价值，也为后续 VLA 时代的 co-training 数据配方提供了早期实证
+3. **系统与数据全面开源，成为具身智能领域的事实标准平台之一**——硬件 BOM、软件栈与全部演示数据开源，炒虾、乘电梯等任务视频全网爆红，直接带动 ALOHA 系列硬件生态与大量后续移动操作/VLA 研究，是低成本机器人学习平台的标志性工作
+
+### 2026-11-24｜OmniRe: Omni Urban Scene Reconstruction（OmniRe：全要素动态城市场景重建）
+
+**OmniRe: Omni Urban Scene Reconstruction**
+**OmniRe：全要素动态城市场景重建**
+
+**方向**：3D Gaussian Splatting（动态城市场景重建 / 自动驾驶仿真）　**来源**：ICLR 2025 Spotlight　**机构**：上海交通大学、南加州大学、NVIDIA Research、多伦多大学、斯坦福大学、Technion
+
+- **作者**：Ziyu Chen（一作）, Jiawei Yang, Jiahui Huang, Riccardo de Lutio, Janick Martinez Esturo, Boris Ivanovic, Or Litany, Zan Gojcic, Sanja Fidler, Marco Pavone, Li Song, Yue Wang
+- **链接**：[arXiv:2408.16760](https://arxiv.org/abs/2408.16760) | 项目页：[ziyc.github.io/omnire](https://ziyc.github.io/omnire/) | 代码：[ziyc/drivestudio（DriveStudio）](https://github.com/ziyc/drivestudio) | 录用核实：OpenReview venue 标注 ICLR 2025 Spotlight
+
+![OmniRe teaser：从车载日志重建包含车辆、行人、骑行者等全部动态参与者的高保真城市场景数字孪生，支持行人行为仿真与人车交互等下游模拟](https://km.sankuai.com/api/file/cdn/2756902383/266210921523?contentType=0&isNewContent=false)
+
+**核心内容**：随着自动驾驶向端到端范式演进，从车载日志高效重建无域差、可交互的高保真仿真环境成为核心需求。已有的 NeRF / 3DGS 动态场景重建方法几乎都只关注车辆，长期忽视行人、骑行者等非车辆动态参与者，无法支撑行人行为仿真、人车交互等完整下游闭环。上海交大与 NVIDIA 等提出的 OmniRe 是一个面向驾驶场景的全要素 3DGS 重建框架：它基于高斯表示构建动态神经场景图（dynamic scene graph），为不同类型的动态 actor 在各自的局部规范空间（local canonical space）中分配合适的高斯表征——刚性物体（车辆）用刚体变换逐帧优化位姿，行人用 SMPL 关节模型驱动的高斯实现关节级控制，骑行者等半刚体与一般非刚性物体也有对应的规范建模，并针对行人提出了新的姿态估计流程，再与静态背景、天空节点共同组成完整的场景图。重建完成后的场景可编辑、可复用，支持约 60 Hz 实时仿真，能完整重演并改写"行人穿行、车辆避让"等有人参与的交互场景。在 Waymo 数据集上 OmniRe 定量、定性均大幅超越此前 SOTA（社区报告 PSNR 领先 Street Gaussians 约 4 dB），并额外在 nuScenes、Argoverse 2、KITTI、PandaSet、Zod 等 5 个主流驾驶数据集上验证了泛化性。配套代码框架 DriveStudio 开源，成为自动驾驶场景重建领域使用最广的基线库之一。
+
+**亮点**：
+
+1. **动态神经场景图 + 多局部规范空间：首个全要素动态城市场景 3DGS 框架**——按 actor 类型分配最优高斯表征（车辆=刚体变换、行人=SMPL 关节高斯、骑行者/非刚体=专用规范空间），首次把车辆之外的行人、骑行者等完整纳入重建管线，填补驾驶重建"只见车、不见人"的关键空白
+2. **Waymo 上大幅刷新 SOTA，并跨 6 个驾驶数据集验证泛化**——定量、定性全面领先此前方法（PSNR 领先 Street Gaussians 约 4 dB），且在 nuScenes、Argoverse 2、KITTI、PandaSet、Zod 等 5 个额外数据集上保持稳定优势，证明了"按 actor 分类建模"范式的通用性
+3. **重建即仿真：60 Hz 实时数字孪生 + DriveStudio 开源生态**——重建后的场景图支持编辑与关节级控制，可直接开展行人行为仿真、人车交互等下游任务；代码框架 DriveStudio 开源，已成为自动驾驶动态重建与仿真研究的事实基线平台
+
+### 2026-11-27｜DepthSplat: Connecting Gaussian Splatting and Depth（DepthSplat：连接高斯泼溅与深度估计）
+
+**DepthSplat: Connecting Gaussian Splatting and Depth**
+**DepthSplat：连接高斯泼溅与深度估计**
+
+**方向**：多视图立体重建（多视图深度估计 × 前馈 3DGS）　**来源**：CVPR 2025　**机构**：ETH Zürich、图宾根大学（Tübingen AI Center）、Microsoft
+
+- **作者**：Haofei Xu（一作）, Songyou Peng, Fangjinhua Wang, Hermann Blum, Daniel Barath, Andreas Geiger, Marc Pollefeys
+- **链接**：[arXiv:2410.13862](https://arxiv.org/abs/2410.13862) | 项目页：[haofeixu.github.io/depthsplat](https://haofeixu.github.io/depthsplat/) | 代码：[cvg/depthsplat](https://github.com/cvg/depthsplat) | 录用核实：arXiv comment 标注 CVPR 2025
+
+![DepthSplat teaser：左图显示更好的深度估计带来更高保真的高斯泼溅重建，右图显示以高斯泼溅为无监督预训练目标可显著降低深度预测误差](https://km.sankuai.com/api/file/cdn/2756902383/266876795355?contentType=0&isNewContent=false)
+
+**核心内容**：高斯泼溅（3DGS）与深度估计通常被当作两个独立课题研究：基于特征匹配的多视图深度方法（如 MVSplat 用代价体积定位高斯中心）在遮挡、弱纹理和反射表面等光度一致性失效区域容易失败，而单目深度模型虽然在真实数据上鲁棒，却存在跨视图尺度不一致、难以直接用于三维重建的问题。ETH Zürich 的 DepthSplat（MVSplat 同作者团队的后续工作）系统地研究了两个任务的相互作用：一方面，将预训练单目深度模型（Depth Anything）的特征与多视图特征匹配分支的代价体积在早期直接拼接，用 2D U-Net 联合回归多视图一致深度，既保留多视图几何一致性，又借助单目先验在难以匹配的区域给出鲁棒预测；预测的多视图深度反投影为高斯中心，附加轻量网络预测其余高斯参数，实现高质量前馈 3DGS 新视角合成。另一方面，由于整个泼溅模块完全可微、仅需光度监督，3DGS 反过来可以作为大规模多视图位姿数据集上深度模型的无监督预训练目标——无需真值深度即可预训练，再微调到具体深度任务上取得超越从头训练的效果。DepthSplat 在 ScanNet、RealEstate10K、DL3DV 的深度估计与新视角合成上均达到 SOTA，支持 12 视图 512×960 输入 0.6 秒完成前馈重建，且仅需 4 卡 GPU 训练 2 天（对比 GS-LRM 64 卡 A100）。
+
+**亮点**：
+
+1. **单目先验与代价体积早期融合，攻克匹配式多视图深度的失效区域**——不同于 TranSplat 等先用粗深度再精化的级联设计（存在误差传播），DepthSplat 把预训练单目深度模型（Depth Anything）特征与多视图匹配代价体积直接拼接后统一回归，以极简架构同时保住多视图一致性与遮挡/弱纹理/反射区域的鲁棒性，在 ScanNet、RE10K、DL3DV 的深度与 NVS 双任务上全面 SOTA
+2. **3DGS 反哺深度：首次将可微高斯泼溅作为多视图深度模型的无监督预训练目标**——渲染损失仅需光度监督，使模型可在大规模有位姿多视图数据上免真值深度预训练，再微调即超越从头训练，为深度基础模型提供了不依赖 GT 几何的大规模训练新范式
+3. **训练效率与实用性双高，成为可泛化 3DGS 与多视图深度的新基线**——12 视图 512×960 前馈重建仅 0.6 秒，训练仅需 4 卡 GPU × 2 天（GS-LRM 需 64 卡 A100 × 2 天）；代码开源（cvg/depthsplat），已被后续前馈 3DGS 工作广泛作为对比基线
