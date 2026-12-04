@@ -42,6 +42,7 @@
 - **HAC**（2026-10-21）— 哈希网格辅助上下文建模 + 自适应量化 + 高斯熵编码，3DGS 存储压缩超 75×、较 Scaffold-GS 再降 11× 且保真度更高 · [ECCV 2024](https://arxiv.org/abs/2403.14530)
 - **BG-Triangle**（2026-11-06）— 贝塞尔三角形矢量曲面 × 高斯概率模型的混合三维表示，不连续感知渲染保留锐利边界，极少基元数量达到 3DGS 可比质量，KU Leuven × 上海科技大学 · [CVPR 2025](https://arxiv.org/abs/2503.13961)
 - **Hierarchical 3DGS**（2026-11-16）— 原版 3DGS 原班人马把高斯泼溅推向城市级场景：分治 chunk 训练 + 层次合并 + LOD 实时渲染，数万张图像、数公里轨迹的采集首次实时漫游，显存预算自适应细节粒度 · [SIGGRAPH 2024 / ACM TOG](https://arxiv.org/abs/2406.12080)
+- **GaussianPro**（2026-12-01）— 将 MVS 渐进传播引入 3DGS 致密化：patch 重建充分性评估 + 单应性先验传播 + 匹配式深度搜索，使新高斯出生即带有准确位置与朝向，摆脱 SfM 初始化依赖，大规模弱纹理场景（Waymo +1.15dB）显著超越原始 3DGS，中国科学技术大学 · [ICML 2024](https://arxiv.org/abs/2402.14650)
 
 ### 🌧️ 三、3DGS 场景鲁棒性（恶劣条件重建）
 
@@ -146,6 +147,7 @@
 - **CLAY**（2026-10-22）— 3D 原生 1.5B 参数隐空间扩散 Transformer 大模型，多分辨率 VAE 编码神经场几何 + 多视角材质扩散生成 2K PBR 纹理，SIGGRAPH 2024 最佳论文提名 · [SIGGRAPH 2024](https://arxiv.org/abs/2406.13897)
 - **Wonder3D**（2026-11-11）— 跨域扩散模型联合生成几何纹理一致的多视图 RGB 与法线图 + 法线融合引导 SDF 重建，2~3 分钟从单图生成高保真带纹理网格，香港大学 × 清华大学 × 马普所 · [CVPR 2024](https://arxiv.org/abs/2310.15008)
 - **OmniPart**（2026-11-19）— 部件感知 3D 生成新范式：自回归包围盒结构规划 + 空间条件整流流并行合成全部可编辑部件，语义解耦与结构内聚兼得，香港大学 × VAST · [SIGGRAPH Asia 2025](https://arxiv.org/abs/2507.06165)
+- **Era3D**（2026-11-30）— 首个扩散式相机参数（焦距/仰角）预测模块根治输入相机先验失配畸变 + 行注意力以极线先验替代稠密多视图注意力（复杂度降 12 倍），512×512 高分辨率六视图生成成为单图到 3D 管线被广泛复用的组件，香港科技大学等 · [NeurIPS 2024](https://arxiv.org/abs/2405.11616)
 
 ### 🪟 九、3DGS 透明表面建模（Transparent Surface Modeling）
 
@@ -170,6 +172,7 @@
 - **MVSplat**（2026-09-15）— 平面扫描代价体积精准定位高斯中心，从稀疏多视图高效前馈重建三维高斯，仅约 10% 参数、2× 推理速度超越 pixelSplat · [ECCV 2024](https://arxiv.org/abs/2403.14627)
 - **GoMVS**（2026-10-16）— 表面法线驱动的几何一致代价聚合（GCP 模块），在深度假设空间建立相邻-参考对应后传播代价，DTU/T&T/ETH3D 三基准 SOTA，T&T Advanced 榜单第一 · [CVPR 2024](https://arxiv.org/abs/2404.07992)
 - **MVSGaussian**（2026-11-10）— MVS 深度估计直接解码几何感知高斯表示，混合高斯渲染兼顾泛化质量与实时速度，多视图几何一致聚合支撑 10 秒级逐场景微调，华中科技大学 × NTU · [ECCV 2024](https://arxiv.org/abs/2405.12218)
+- **BridgeMVS**（2026-12-04）— 首个把 MVS 与单目深度的融合从单向注入升级为双向动态互惠（mono-to-cost 精化代价体 + cost-to-mono 校准尺度一致性），BDF 即插即用嵌入级联 MVS 框架，DTU/T&T/ETH3D 全面 SOTA、T&T Intermediate 与 Advanced 双榜第一，北京科技大学 · [NeurIPS 2026](https://arxiv.org/abs/2611.30787)
 
 ### 🌐 十一、NeRF / 逆向渲染（NeRF / Inverse Rendering）
 
@@ -219,6 +222,7 @@
 - **HumanPlus**（2026-11-09）— 人形机器人全栈系统：仿真 RL 低层策略 sim-to-real 后仅用单 RGB 相机实时跟随人体全身与手部运动（shadowing），以 shadowing 为遥操作接口采集全身真机数据，≤40 条演示自主完成穿鞋、叠衣、货架取物等任务（成功率 60-100%），斯坦福 · [CoRL 2024](https://arxiv.org/abs/2406.10454)
 - **RoboCasa**（2026-11-17）— 大规模厨房场景通用机器人仿真框架：120 厨房场景 + 2500+ 物体资产由文生 3D/文生图模型增强多样性，GPT-4 指导生成 100 个复合任务，人类演示 + MimicGen 式自动轨迹生成放大数据规模并验证合成数据 Scaling Law，UT Austin × NVIDIA · [RSS 2024](https://arxiv.org/abs/2406.02523)
 - **Mobile ALOHA**（2026-11-23）— 低成本全身遥操作系统：ALOHA 双臂 + Tracer 移动底盘 + "车随人走"位姿映射接口，约 3.2 万美元实现单人同步采集底盘+双臂演示数据，每任务 50 条演示 + 静态数据 co-training 自主完成炒虾装盘、乘电梯等长视距移动操作任务，斯坦福 · [CoRL 2024](https://arxiv.org/abs/2401.02117)
+- **ReKep**（2026-12-02）— 把操作任务表示为可优化的关系关键点约束序列（子目标 + 路径约束），DINOv2+SAM 自动提取关键点、GPT-4o 直接生成约束代码，分层优化 10Hz 实时闭环带来原生反应式行为，双真机平台零任务数据完成多阶段双臂操作，斯坦福等 · [CoRL 2024](https://arxiv.org/abs/2409.01652)
 
 ### 🌊 十六、Flow Matching 生成（Flow Matching）
 
@@ -228,6 +232,7 @@
 - **MeshFlow**（2026-10-30）— MeshVAE 将连续顶点与离散拓扑压缩进无量化连续隐空间（token 向量数较朴素 tokenizer 少 72 倍），Rectified Flow DiT 并行生成全部顶点与连接，较最快自回归网格生成器提速 18 倍，Meta AI × 港科大 · [CVPR 2026 Highlight](https://arxiv.org/abs/2606.04621)
 - **Self Forcing**（2026-11-04）— 训练时以 KV cache 自回归 rollout 模拟推理、用整段视频分布匹配损失弥合自回归视频扩散的训练-测试鸿沟，单张 H100 实现 17 FPS、0.69 秒首帧延迟的实时流式生成，Adobe Research × UT Austin · [NeurIPS 2025 Spotlight](https://arxiv.org/abs/2506.08009)
 - **MeanFlow**（2026-11-18）— 用平均速度场取代流匹配的瞬时速度场，由平均-瞬时速度恒等式从头训练单步生成模型，ImageNet 256×256 上 1-NFE FID 3.43（较此前最佳提升近 70%），无需预训练/蒸馏/课程学习，MIT × CMU（何恺明团队）· [NeurIPS 2025 Oral](https://arxiv.org/abs/2505.13447)
+- **SANA**（2026-12-03）— 32× 深度压缩自编码器 DC-AE + 线性注意力 DiT + decoder-only LLM 文本编码器 + Flow-DPM-Solver 四件套，0.6B 参数对标 Flux-12B（小 20 倍、吞吐快 100+ 倍），16GB 笔记本 GPU 上 1 秒生成 1024² 图像、支持 4096² 分辨率，NVIDIA × MIT × 清华大学 · [ICLR 2025 Oral](https://arxiv.org/abs/2410.10629)
 
 ---
 
@@ -3074,3 +3079,103 @@
 1. **单目先验与代价体积早期融合，攻克匹配式多视图深度的失效区域**——不同于 TranSplat 等先用粗深度再精化的级联设计（存在误差传播），DepthSplat 把预训练单目深度模型（Depth Anything）特征与多视图匹配代价体积直接拼接后统一回归，以极简架构同时保住多视图一致性与遮挡/弱纹理/反射区域的鲁棒性，在 ScanNet、RE10K、DL3DV 的深度与 NVS 双任务上全面 SOTA
 2. **3DGS 反哺深度：首次将可微高斯泼溅作为多视图深度模型的无监督预训练目标**——渲染损失仅需光度监督，使模型可在大规模有位姿多视图数据上免真值深度预训练，再微调即超越从头训练，为深度基础模型提供了不依赖 GT 几何的大规模训练新范式
 3. **训练效率与实用性双高，成为可泛化 3DGS 与多视图深度的新基线**——12 视图 512×960 前馈重建仅 0.6 秒，训练仅需 4 卡 GPU × 2 天（GS-LRM 需 64 卡 A100 × 2 天）；代码开源（cvg/depthsplat），已被后续前馈 3DGS 工作广泛作为对比基线
+
+### 2026-11-30｜Era3D: High-Resolution Multiview Diffusion using Efficient Row-wise Attention（Era3D：基于高效行注意力的高分辨率多视图扩散）
+
+**Era3D: High-Resolution Multiview Diffusion using Efficient Row-wise Attention**
+**Era3D：基于高效行注意力的高分辨率多视图扩散**
+
+**方向**：三维生成（单图到多视图扩散 → 三维重建）　**来源**：NeurIPS 2024　**机构**：香港科技大学（HKUST）、南京大学、德克萨斯农工大学、北京大学、新加坡国立大学
+
+- **作者**：Peng Li（一作）, Yuan Liu, Xiaoxiao Long, Feihu Zhang, Cheng Lin, Mengfei Li, Xingqun Qi, Shanghang Zhang, Wenhan Luo, Ping Tan, Wenping Wang, Qifeng Liu, Yike Guo
+- **链接**：[arXiv:2405.11616](https://arxiv.org/abs/2405.11616) | 项目页：[penghtyx.github.io/Era3D](https://penghtyx.github.io/Era3D/) | 代码：[pengHTYX/Era3D](https://github.com/pengHTYX/Era3D) | 录用核实：官方 GitHub 仓库标注 NeurIPS 2024
+
+![Era3D teaser：单视图输入经相机参数预测模块估计焦距与仰角后，由行注意力多视图扩散生成 512×512 高分辨率多视图图像，进而重建高质量三维网格](https://km.sankuai.com/api/file/cdn/2756902383/267210098188?contentType=0&isNewContent=false)
+
+**核心内容**：单图到三维生成的主流范式是"先由多视图扩散模型从单张输入生成一组固定相机的多视图图像，再做多视图重建"，但已有方法存在两大痛点：其一，它们假设输入必须符合预定义的相机类型（如固定焦距的透视相机），一旦用户的输入图来自不同焦距或俯仰角，生成的多视图之间就会产生系统性几何畸变，重建出扭曲的 3D 形状；其二，全图 / 稠密多视图注意力随分辨率与视图数增长计算复杂度爆炸，导致训练成本高昂且生成分辨率普遍只有 256×256。Era3D（香港科技大学 Peng Li 等）针对性地给出两个关键设计：一是首次提出**基于扩散的相机参数预测模块**——训练一个扩散模型对输入图像的焦距与仰角进行估计，作为条件传入多视图扩散，使模型不再强制假设输入相机，从根源上消除形状畸变；二是提出**行注意力（row-wise attention）**层——仅在多视图图像对应的同一极线行之间做跨视图注意力，用极线先验替代稠密全图注意力，把跨视图信息交互的复杂度大幅压低（约 12 倍），从而把多视图扩散生成推到 **512×512 高分辨率**。生成的多视图图像经后续重建（如 NeuS/网格提取）即可得到高质量、细节丰富的 3D 网格，在多样化单视图输入上显著优于 Zero123++、MVDream 等基线多视图扩散方法。Era3D 权重与代码全面开源，成为单图到 3D 管线中广泛使用的高分辨率多视图生成组件。
+
+**亮点**：
+
+1. **首次用扩散模型预测输入相机参数，根治多视图生成中的形状畸变**——此前方法强制输入符合固定焦距/固定仰角的预定义相机，输入不匹配即产生系统性畸变；Era3D 训练扩散式焦距与仰角估计模块，把"相机先验失配"从数据约束问题转化为可学习的估计问题，使任意单图输入都能得到几何一致的多视图结果
+2. **行注意力以极线先验替代稠密多视图注意力，复杂度降低 12 倍、分辨率翻倍**——多视图图像中同高度行的像素恰好处在对应极线上，只在行间做跨视图注意力即可完成跨视图信息融合；这一极简设计让 512×512 六视图联合生成成为可能，是"利用几何先验压缩注意力计算"在生成模型中的代表性应用
+3. **高分辨率多视图生成成为单图到 3D 的开源新基线组件**——512×512 多视图图像直接提升下游 NeuS/网格重建的细节上限，显著优于 Zero123++、MVDream 等基线；权重与代码全开源，Wonder3D 之后的 CraftsMan、Unique3D、InstantMesh 等图像到三维工作大量采用其多视图生成结果与训练配方，是 2024 年单图到 3D 管线中被引用与复用最多的多视图扩散工作之一
+
+### 2026-12-01｜GaussianPro: 3D Gaussian Splatting with Progressive Propagation（GaussianPro：基于渐进传播的三维高斯泼溅）
+
+**GaussianPro: 3D Gaussian Splatting with Progressive Propagation**
+**GaussianPro：基于渐进传播的三维高斯泼溅**
+
+**方向**：3D Gaussian Splatting（高斯致密化 × 大规模/弱纹理场景）　**来源**：ICML 2024　**机构**：中国科学技术大学、香港大学、南京大学、阿德莱德大学、上海科技大学、德克萨斯农工大学
+
+- **作者**：Kai Cheng（一作）, Xiaoxiao Long, Kaizhi Yang, Yao Yao, Wei Yin, Yuexin Ma, Wenping Wang, Xuejin Chen
+- **链接**：[arXiv:2402.14650](https://arxiv.org/abs/2402.14650) | 项目页：[kcheng1021.github.io/gaussianpro.github.io](https://kcheng1021.github.io/gaussianpro.github.io/) | 代码：[kcheng1021/GaussianPro](https://github.com/kcheng1021/GaussianPro) | 录用核实：官方 GitHub 仓库标注 ICML2024
+
+![GaussianPro teaser：上排为原始 3DGS 的致密化结果——split/clone 策略在弱纹理表面（道路、墙面）产生大量位置与朝向错误的高斯，重建失败；下排为 GaussianPro 的渐进传播策略，借助已重建几何先验与 patch 匹配生成位置、朝向准确的新高斯](https://km.sankuai.com/api/file/cdn/2756902383/267452237585?contentType=0&isNewContent=false)
+
+**核心内容**：3DGS 的渲染质量与训练稳定性高度依赖 SfM 产生的初始点云，但 SfM 基于特征点匹配，在大规模场景不可避免的弱纹理表面（道路、墙面、天空过渡带）上无法产生足够点云，导致 3DGS 在这些区域初始化差、优化困难、渲染质量低；而 3DGS 原生的致密化策略——按位置梯度对既有高斯做简单 split（分裂）与 clone（克隆）——既无法感知"哪些区域尚未重建充分"，生成的新高斯也不具有合理的位置与朝向，错误会在后续优化中不断累积。中科大 Kai Cheng 等提出的 GaussianPro 受经典 MVS 方法（ACMM/PatchMatch 系）启发，将"渐进传播"思想引入可微高斯渲染框架：把图像划分为 patch 并评估每个 patch 的重建充分性，在成熟 patch 与未充分重建 patch 之间，通过单应性变换（homography warping）将已重建几何先验传播到新 patch，再经 patch 匹配式深度搜索精确定位新高斯的位置与朝向，最后用新视角的可微渲染进行验证筛选。这样，致密化从"盲目分裂克隆"升级为"由已重建几何引导的、有明确几何意义的扩散生长"，弱纹理区域不再依赖 SfM 初始化质量。实验上，GaussianPro 在 Mip-NeRF 360 等小规模场景与 Waymo 大规模驾驶场景上均显著超越原始 3DGS，其中 Waymo 上 PSNR 提升 1.15dB。代码开源，成为 3DGS 致密化与大规模场景重建方向被广泛对比的基线工作。
+
+**亮点**：
+
+1. **致密化范式升级：从"盲目 split/clone"到"几何先验引导的渐进传播"**——指出了 3DGS 原生致密化的根本缺陷（不感知欠重建区域、新高斯无合理位姿、错误累积），并把经典 MVS 的 patch 传播 + 单应先验引入可微高斯渲染框架，使新高斯"出生即带有"准确的位置与朝向，是"用传统几何方法修补神经渲染短板"的代表性设计
+2. **正面攻克大规模弱纹理场景的 SfM 初始化依赖**——弱纹理表面是 SfM 失效区，也是大规模场景（自动驾驶等）的常态；GaussianPro 借成熟 patch 的几何先验向欠重建区域传播，摆脱对 SfM 点云密度的依赖，在 Waymo 数据集上 PSNR 超出原始 3DGS 1.15dB，小规模场景同样稳定提升，展现对初始化质量的强鲁棒性
+3. **开源且成为致密化研究的重要基线**——官方代码（kcheng1021/GaussianPro）开源并提供 docker 环境与 CUDA 加速；其"几何引导致密化"的问题定义被后续大量 3DGS 改进工作（各类 densification / 大规模 3DGS）继承与对比，是 ICML 2024 中 3DGS 方向引用度最高的工作之一
+
+### 2026-12-02｜ReKep: Spatio-Temporal Reasoning of Relational Keypoint Constraints for Robotic Manipulation（ReKep：面向机器人操作的关系关键点时空推理约束）
+
+**ReKep: Spatio-Temporal Reasoning of Relational Keypoint Constraints for Robotic Manipulation**
+**ReKep：面向机器人操作的关系关键点时空推理约束**
+
+**方向**：机器人（机器人操作 × VLM 空间推理）　**来源**：CoRL 2024（另获 CoRL 2024 LEAP 研讨会最佳论文奖）　**机构**：斯坦福大学、哥伦比亚大学
+
+- **作者**：Wenlong Huang（一作）, Chen Wang, Yunzhu Li, Ruohan Zhang, Li Fei-Fei
+- **链接**：[arXiv:2409.01652](https://arxiv.org/abs/2409.01652) | 项目页：[rekep-robot.github.io](https://rekep-robot.github.io/) | 代码：[huangwl18/ReKep](https://github.com/huangwl18/ReKep) | 录用核实：CoRL 2024 主会收录，并获 CoRL 2024 LEAP 研讨会最佳论文奖
+
+![ReKep teaser：以倒茶任务为例展示 ReKep 框架——从 RGB-D 观测与语言指令出发，DINOv2/SAM 自动提取场景关键点，GPT-4o 生成关系关键点约束（子目标约束 + 路径约束），分层优化器实时求解 SE(3) 末端位姿序列，机器人无需任务专属数据即可完成抓取、对齐、倾倒多阶段操作](https://km.sankuai.com/api/file/cdn/2756902383/267685357309?contentType=0&isNewContent=false)
+
+**核心内容**：如何为机器人操作任务表示"约束"，使其同时满足广泛适用、免人工标注、可被现成求解器实时优化，是该领域长期悬而未决的问题——刚性变换表示无法刻画几何细节且依赖物体模型，数据驱动策略又受制于训练数据的收集成本。斯坦福李飞飞团队的 ReKep 给出了一种极简而通用的答案：把约束写成 Python 函数，将一组具有任务语义的环境 3D 关键点映射为一个数值代价。一个操作任务被分解为多阶段，每个阶段配两类约束——子目标约束（该阶段结束时应满足的关键点关系，如"壶嘴位于杯口正上方"）与路径约束（过渡过程中须持续满足的关系，如"运输中保持茶壶直立"）；对约束序列做分层优化（先求解离散子目标序列，再在线求解以 SE(3) 末端位姿为变量的轨迹优化），即可在实时感知-动作闭环中生成机器人动作。更关键的是约束本身无需人工编写：DINOv2 + SAM 从 RGB-D 观测自动生成关键点候选，GPT-4o 根据自由语言指令与关键点标注图直接生成约束函数代码。系统在轮式单臂（Hello Robot Stretch）与固定双臂（ALOHA）两个真机平台上完成了倒茶、双臂叠衣、打包鞋子、开放环境放置书籍等多阶段、野外、双臂与反应式任务，全程不依赖任务专属训练数据或环境模型。
+
+**亮点**：
+
+1. **任务表示范式创新：操作任务 = 可优化的关系关键点约束序列**——用"3D 关键点上的 Python 函数"这一极简中间表示统一了任务语义与数学可优化性：既比刚性变换/位姿约束更能刻画细节关系并支持可变形物体，又比端到端模仿学习少一个数量级的数据需求，一个表示同时覆盖子目标与路径两类约束
+2. **基础模型驱动的全自动约束生成**——DINOv2（自监督特征）+ SAM（分割）+ 聚类自动产出语义关键点候选，GPT-4o 从自由语言指令与标注图像直接生成约束代码，实现"说一句话即可布置新任务"的零标注接口，是 VLM 从"感知前端"走向"任务规约生成器"的代表性用法
+3. **实时闭环带来原生反应式行为 + 双真机平台全面验证**——分层优化以约 10Hz 频率在线重解约束优化，环境被扰动（如人拿走目标杯子）后自动重新对准，无需额外设计即可获得反应式操作；轮式单臂与固定双臂平台在真实厨房/办公室场景完成多阶段、双臂、野外任务，全部零任务数据、零环境模型，获 CoRL 2024 LEAP 研讨会最佳论文奖
+
+### 2026-12-03｜SANA: Efficient High-Resolution Image Synthesis with Linear Diffusion Transformers（SANA：基于线性扩散 Transformer 的高效高分辨率图像合成）
+
+**SANA: Efficient High-Resolution Image Synthesis with Linear Diffusion Transformers**
+**SANA：基于线性扩散 Transformer 的高效高分辨率图像合成**
+
+**方向**：Flow Matching 生成（文本到图像 × 高效架构）　**来源**：ICLR 2025 Oral　**机构**：NVIDIA、MIT（韩松团队）、清华大学
+
+- **作者**：Enze Xie（一作）, Junsong Chen, Junyu Chen, Han Cai, Haotian Tang, Yujun Lin, Zhekai Zhang, Muyang Li, Ligeng Zhu, Yao Lu, Song Han（通讯）
+- **链接**：[arXiv:2410.10629](https://arxiv.org/abs/2410.10629) | 项目页：[nvlabs.github.io/Sana](https://nvlabs.github.io/Sana/) | 代码：[NVlabs/Sana](https://github.com/NVlabs/Sana) | 录用核实：GitHub 官方 README 标注「Sana is accepted as Oral by ICLR-2025」，OpenReview forum N8Oj1XhtYZ
+
+![SANA teaser：展示 SANA 框架——深度压缩自编码器将图像压缩 32 倍，线性注意力 DiT 以线性复杂度处理高分辨率潜空间 token，decoder-only 小型 LLM 作为文本编码器，Flow-DPM-Solver 加速流匹配采样，支持 4096×4096 分辨率图像生成并可在笔记本 GPU 上部署](https://km.sankuai.com/api/file/cdn/2756902383/267906734122?contentType=0&isNewContent=false)
+
+**核心内容**：以流匹配（Flow Matching）为训练目标的高分辨率文生图模型，随分辨率提升面临两大瓶颈——潜空间 token 数量爆炸、注意力计算二次方复杂度。NVIDIA 联合 MIT 韩松团队与清华的 SANA 用四项设计系统性地解决这两个问题：(1) 深度压缩自编码器 DC-AE，将图像压缩率从传统 AE 的 8× 提升到 32×，从源头砍掉潜空间 token 数量；(2) 线性注意力 DiT（Linear DiT），把 DiT 中所有 vanilla attention 替换为线性注意力，使计算量随分辨率线性增长而不损失质量；(3) 用现代 decoder-only 小型 LLM 取代 T5 作为文本编码器，并通过 in-context learning 设计复杂人类指令，显著增强图文对齐；(4) 提出 Flow-DPM-Solver 在流匹配框架下减少采样步数，配合高效 caption 标注与选择加速训练收敛。最终 SANA-0.6B 与 Flux-12B 这类巨型扩散模型生成质量相当，但参数小 20 倍、实测吞吐量快 100+ 倍，可部署在 16GB 笔记本 GPU 上，1 秒内生成 1024×1024 图像，并支持高达 4096×4096 分辨率生成。
+
+**亮点**：
+
+1. **32× 深度压缩自编码器 DC-AE 从架构层面根治高分辨率 token 爆炸**——将压缩率从业界通行的 8× 提升到 32×，潜空间 token 数量减少 16 倍，使 4K 级分辨率生成在计算上变得可行，该组件已独立成为被广泛复用的高效 tokenizer
+2. **线性注意力 DiT + decoder-only LLM 文本编码器的高效组合**——线性注意力使高分辨率下注意力计算量随分辨率线性增长；小型 decoder-only LLM 以 in-context learning 复杂指令理解取代 T5，图文对齐更强、推理更轻，为流匹配生成模型的高效骨干设计提供了完整范式
+3. **0.6B 参数对标 Flux-12B + 笔记本 GPU 级部署**——以小 20 倍的参数量、100+ 倍的吞吐量做到与巨型模型相当的质量，配合 Flow-DPM-Solver 降低采样步数，16GB 笔记本 GPU 上 1 秒生成 1K 图像，把高质量文生图的部署门槛从 A100 级拉到消费级，获 ICLR 2025 Oral
+
+### 2026-12-04｜BridgeMVS: Bridging Multi-View Stereo and Monodepth via Bidirectional Dynamic Fusion（BridgeMVS：通过双向动态融合桥接多视图立体与单目深度估计）
+
+**BridgeMVS: Bridging Multi-View Stereo and Monodepth via Bidirectional Dynamic Fusion**
+**BridgeMVS：通过双向动态融合桥接多视图立体与单目深度估计**
+
+**方向**：多视图立体重建（MVS × 单目深度先验双向融合）　**来源**：NeurIPS 2026　**机构**：北京科技大学（USTB）
+
+- **作者**：Jianfei Jiang（一作）, Haochen Yu, Qiankun Liu, Rui Yang, Hongyuan Liu, Xianglong Meng, Jiansheng Chen, Huimin Ma（通讯）
+- **链接**：[arXiv:2611.30787](https://arxiv.org/abs/2611.30787) | 代码：[JianfeiJ/BridgeMVS](https://github.com/JianfeiJ/BridgeMVS) | OpenReview：[Z1iGG61Tr4](https://openreview.net/pdf?id=Z1iGG61Tr4) | 录用核实：GitHub 官方 README 标注「BridgeMVS (NeurIPS 2026)」并附 NeurIPS 2026 Poster 链接，arXiv comment「Accepted by NeurIPS 2026」，训练/测试代码与预训练权重已于 2026-11-28 开源
+
+![BridgeMVS teaser：展示双向动态融合（BDF）框架——单目深度结构特征自顶向下引导多视图代价体精化，多视图几何证据自底向上校准单目表征的度量尺度一致性，粗到细级联传播最终输出高质量深度图](https://km.sankuai.com/api/file/cdn/2756902383/268130521217?contentType=0&isNewContent=false)
+
+**核心内容**：多视图立体（MVS）与单目深度估计（MDE）是稠密三维重建的两条互补路线——MVS 借助跨视图显式几何约束能恢复度量深度，但在弱纹理、遮挡等匹配不可靠区域表现差；MDE 提供鲁棒的结构先验却存在尺度歧义。既有混合方法（MonoMVSNet、MVSFormer++、Murre 等单目先验融合路线）大多只做单向的「单目→MVS」注入，两个分支的相互增强未被充分挖掘。北京科技大学团队提出的 BridgeMVS 用双向动态融合（Bidirectional Dynamic Fusion, BDF）模块在级联多阶段框架中架起双向桥梁：每一阶段同时执行 mono-to-cost 与 cost-to-mono 两个方向的动态更新——单目结构特征引导代价体精化以提升 MVS 深度鲁棒性，多视图几何证据反向校准单目表征以改善其度量尺度一致性；融合后的两路表征从粗到细逐阶段传播，并分别受阶段级相对尺度 MDE 监督与度量尺度 MVS 监督约束。BDF 还被设计为即插即用模块，可直接嵌入现有级联 MVS 框架。实验上 BridgeMVS 在 DTU、Tanks-and-Temples、ETH3D 三大基准全部达到 SOTA，在 T&T Intermediate 与 Advanced 两个榜单均排名第一，同时反哺提升单目深度估计精度。
+
+**亮点**：
+
+1. **首个把 MVS 与 MDE 的融合从单向注入升级为双向动态互惠**——BDF 每阶段同时执行 mono-to-cost（结构先验精化代价体）与 cost-to-mono（几何证据校准尺度一致性）双向更新，将「单目先验补救 MVS」的传统范式扩展为两分支相互增强的统一框架
+2. **双尺度监督 + 粗到细跨阶段传播保证融合表征逐级有效**——MDE 分支用阶段级相对尺度监督、MVS 分支用度量尺度监督，融合表征逐阶段向上传播并反哺高分辨率深度估计，且 BDF 可即插即用嵌入现有级联 MVS 框架，工程价值明确
+3. **T&T Intermediate 与 Advanced 双榜第一 + 三大基准全面 SOTA**——DTU/T&T/ETH3D 均刷新纪录，单目深度精度同时被反哺提升，训练与测试代码及预训练权重已开源，获 NeurIPS 2026 录用
